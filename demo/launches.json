@@ -1,0 +1,40 @@
+[
+ {
+  "swarm_title": "Before the guild meeting",
+  "tasks": [
+   {
+    "title": "Check the label sheet for the guild",
+    "goal": "Read how labels are laid out and say how many sheets 40 bakeries need each morning.",
+    "role": "project-auditor",
+    "project": "crumbledesk",
+    "result": "40 bakeries need 70 sheets each morning, at 24 labels a sheet. Three of them print more than 72 labels, so they need five sheets.\n\n- 28 shops: one sheet, 28\n- 9 shops: three sheets, 27\n- 3 shops: five sheets, 15\n\n## Next move\n\nPut the number of sheets on the order list, so nobody runs out at five in the morning."
+   },
+   {
+    "title": "What did the guild ask for?",
+    "goal": "Find every note about the guild and list what they asked for.",
+    "role": "researcher",
+    "project": "crumbledesk",
+    "result": "The guild asked for three things: one invoice, one price for all 40 shops, and a start before Easter.\n\nThe invoice is promised. The price waits for you. Nobody has answered the date yet.\n\n## Next move\n\nName a start date in the same mail as the price."
+   }
+  ]
+ },
+ {
+  "swarm_title": "Harbour shop",
+  "tasks": [
+   {
+    "title": "What can the harbour shop share?",
+    "goal": "Say which parts of the Tandemoose site a second shop can use unchanged.",
+    "role": "project-auditor",
+    "project": "tandemoose",
+    "result": "The harbour shop can share the size finder, the booking form and every photo. Only the opening hours and the address need a page of their own.\n\n## Next move\n\nAsk Odalie for the harbour's opening hours."
+   },
+   {
+    "title": "Mail to Odalie about the harbour shop",
+    "goal": "Draft a short mail that asks for a call before ten.",
+    "role": "release-notes-writer",
+    "project": "tandemoose",
+    "result": "The mail is written: four lines, one question, and a call before ten on Tuesday.\n\nGood morning Odalie,\nThe harbour shop can use the site you already have. It needs its own hours and address, nothing else.\nMay I call you on Tuesday before ten?\n\n## Next move\n\nRead it once, then send it."
+   }
+  ]
+ }
+]

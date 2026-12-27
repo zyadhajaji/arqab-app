@@ -1,0 +1,208 @@
+version = 1
+
+[goal]
+mrr = 12000
+by = "{{d+171}}"
+currency = "EUR"
+
+[[streams]]
+id = "crumbledesk"
+name = "Crumbledesk"
+kind = "product"
+project = "crumbledesk"
+price_note = "30 a month per bakery"
+status = "live"
+
+[[streams]]
+id = "care"
+name = "Care plans"
+kind = "client"
+price_note = "420 to 650 a month: hosting, fixes, one change a week"
+status = "live"
+
+[[streams]]
+id = "builds"
+name = "Site builds"
+kind = "services"
+price_note = "from 6,000 per site"
+status = "live"
+
+[[streams]]
+id = "gribbleplum"
+name = "Gribbleplum"
+kind = "product"
+project = "gribbleplum"
+price_note = "4 a month per garden, not decided"
+status = "building"
+
+[[deals]]
+id = "bakeries"
+name = "62 bakeries on Crumbledesk"
+stream = "crumbledesk"
+stage = "won"
+mrr = 1860
+project = "crumbledesk"
+won_at = "{{d-12}}"
+
+[[deals]]
+id = "tandemoose-care"
+name = "Tandemoose care plan"
+stream = "care"
+stage = "won"
+mrr = 650
+project = "tandemoose"
+won_at = "{{d-40}}"
+
+[[deals]]
+id = "ploverbell-care"
+name = "Ploverbell care plan"
+stream = "care"
+stage = "won"
+mrr = 420
+project = "ploverbell"
+won_at = "{{d-68}}"
+
+[[deals]]
+id = "flourwhisk-guild"
+name = "Flourwhisk Guild, 40 bakeries at once"
+stream = "crumbledesk"
+stage = "proposal"
+mrr = 1200
+next = "Send the group price they asked for"
+due = "{{d+0}}"
+project = "crumbledesk"
+note = "They want one invoice for all 40 shops."
+updated = {{u-2}}
+
+[[deals]]
+id = "tandemoose-second"
+name = "Tandemoose, second shop"
+stream = "builds"
+stage = "call"
+mrr = 300
+once = 7500
+next = "Call Odalie about the harbour shop"
+due = "{{d+3}}"
+project = "tandemoose"
+updated = {{u-4}}
+
+[[deals]]
+id = "kettlemoss"
+name = "Kettlemoss Tea Rooms"
+stream = "builds"
+stage = "contacted"
+mrr = 420
+once = 6000
+next = "Answer their question about table bookings"
+due = "{{d+5}}"
+updated = {{u-6}}
+
+[[deals]]
+id = "snailwick"
+name = "Snailwick Pottery"
+stream = "builds"
+stage = "lead"
+once = 6500
+next = "Look at their current shop"
+updated = {{u-9}}
+
+[[moves]]
+id = "guild-price"
+title = "Send the Flourwhisk Guild their group price"
+why = "Forty bakeries in one yes. It is the largest open deal, and they asked for it two days ago."
+stream = "crumbledesk"
+deal = "flourwhisk-guild"
+minutes = 5
+impact = 5
+status = "todo"
+due = "{{d+0}}"
+
+[[moves]]
+id = "trial-mail"
+title = "Write the day-10 mail for bakeries on trial"
+why = "Eleven of the last thirty trials ended without a word from us."
+stream = "crumbledesk"
+minutes = 60
+impact = 4
+status = "doing"
+due = "{{d+2}}"
+
+[[moves]]
+id = "harbour-call"
+title = "Call Odalie about the harbour shop"
+why = "The first site is live and they are happy; this is the moment to ask."
+stream = "builds"
+deal = "tandemoose-second"
+minutes = 25
+impact = 4
+status = "todo"
+due = "{{d+3}}"
+
+[[moves]]
+id = "kettlemoss-tables"
+title = "Answer Kettlemoss Tea Rooms about table bookings"
+stream = "builds"
+deal = "kettlemoss"
+minutes = 15
+impact = 3
+status = "todo"
+due = "{{d+5}}"
+
+[[moves]]
+id = "case-page"
+title = "Put the Ploverbell numbers on the studio site"
+why = "Two leads asked for an example with numbers."
+stream = "builds"
+minutes = 90
+impact = 3
+status = "todo"
+
+[[moves]]
+id = "raise-price"
+title = "Raise the price for new bakeries to 30"
+why = "Nobody has left over price since the start."
+stream = "crumbledesk"
+minutes = 20
+impact = 4
+status = "done"
+done_at = {{u-3}}
+
+[[entries]]
+id = "e1"
+date = "{{d-9}}"
+amount = 3000
+kind = "once"
+note = "Ploverbell, second half of the booking calendar"
+stream = "builds"
+
+[[entries]]
+id = "e2"
+date = "{{d-40}}"
+amount = 7200
+kind = "once"
+note = "Tandemoose, shop site"
+stream = "builds"
+
+[[questions]]
+id = "q1"
+text = "Is Gribbleplum sold by the month or once per season?"
+stream = "gribbleplum"
+
+[[history]]
+at = "{{d-96}}"
+mrr = 640
+[[history]]
+at = "{{d-68}}"
+mrr = 1060
+[[history]]
+at = "{{d-54}}"
+mrr = 1420
+[[history]]
+at = "{{d-40}}"
+mrr = 2070
+[[history]]
+at = "{{d-26}}"
+mrr = 2490
+[[history]]
+at = "{{d-12}}"
+mrr = 2930

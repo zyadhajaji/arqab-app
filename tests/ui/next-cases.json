@@ -1,0 +1,20 @@
+[
+  {"what":"before a win the plan leads, in its own words","today":"2026-12-26",
+   "plan":"## First\n- [ ] **Send the guild their price.** They asked. (40 min) <!-- move:price -->\n- [ ] **Write the mail** for trials. (1 h) <!-- move:mail -->\n\n## Then\n- [x] Call Odalie <!-- move:call -->\n- [ ] Tidy the shed\n",
+   "money":{"moves":[{"id":"mail","title":"Write the day-10 mail","status":"doing","impact":4,"project":"desk"},{"id":"price","title":"Send a price","status":"todo","impact":5,"minutes":40,"due":"2026-12-27","project":"desk","deal":"guild"},{"id":"call","title":"Call","status":"done"},{"id":"page","title":"Put the numbers online","status":"todo","impact":3}]},
+   "next":[["plan","Send the guild their price","desk"],["plan","Write the mail","desk"],["plan","Tidy the shed",null],["money","Put the numbers online",null]]},
+  {"what":"after the win its agreement leads","today":"2026-12-26",
+   "plan":"## First\n- [x] **Send the guild their price.** They asked. (40 min) <!-- move:price -->\n- [ ] **Write the mail** for trials. (1 h) <!-- move:mail -->\n",
+   "money":{"moves":[{"id":"mail","title":"Write the day-10 mail","status":"doing","impact":4,"project":"desk"},{"id":"agree","title":"Send Guild the agreement","status":"todo","impact":5,"minutes":15,"due":"2026-12-27","project":"desk","deal":"guild","collect":"agreement"},{"id":"price","title":"Send a price","status":"done"}]},
+   "next":[["collect","Send Guild the agreement","desk"],["plan","Write the mail","desk"]]},
+  {"what":"after its undo everything is as it was, and a skipped line is not next","today":"2026-12-26","skipped":[3],
+   "plan":"## First\n- [ ] **Send the guild their price.** They asked. (40 min) <!-- move:price -->\n- [ ] **Write the mail** for trials. (1 h) <!-- move:mail -->\n",
+   "money":{"moves":[{"id":"price","title":"Send a price","status":"todo","impact":5,"project":"desk"},{"id":"mail","title":"Write the day-10 mail","status":"skipped","until":null}]},
+   "next":[["plan","Send the guild their price","desk"]]},
+  {"what":"without a plan the most useful step leads, and a payment waits for its day","today":"2026-12-26","plan":"",
+   "money":{"moves":[{"id":"paid","title":"See that they paid","status":"todo","impact":5,"collect":"payment","due":"2027-01-09"},{"id":"a","title":"Small","status":"todo","impact":2,"minutes":5},{"id":"b","title":"Slow","status":"todo","impact":4,"minutes":60},{"id":"c","title":"Quick","status":"todo","impact":4,"minutes":10},{"id":"d","title":"Late","status":"todo","impact":1,"due":"2026-12-20"},{"id":"e","title":"Put off","status":"todo","until":"2027-01-02"}]},
+   "next":[["money","Late",null],["money","Quick",null],["money","Slow",null],["money","Small",null],["money","See that they paid",null]]},
+  {"what":"on its day the payment leads","today":"2027-01-09","plan":"- [ ] Tidy the shed\n",
+   "money":{"moves":[{"id":"paid","title":"See that they paid","status":"todo","impact":5,"collect":"payment","due":"2027-01-09"}]},
+   "next":[["collect","See that they paid",null],["plan","Tidy the shed",null]]}
+]

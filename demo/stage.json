@@ -1,0 +1,207 @@
+[
+ {
+  "project": "crumbledesk",
+  "title": "Copy last week's standing orders",
+  "kind": "work",
+  "you": "Let a bakery copy last week's standing orders with one tap. Split the work.",
+  "steps": [
+   {
+    "tool": "Read",
+    "target": "src/oven-list.js",
+    "say": "I'll look at how orders reach the oven list first."
+   },
+   {
+    "tool": "Grep",
+    "target": "standing",
+    "say": ""
+   },
+   {
+    "tool": "Read",
+    "target": "src/cutoff.js",
+    "say": ""
+   },
+   {
+    "tool": "Edit",
+    "target": "src/oven-list.js",
+    "say": "Copied orders keep their oven, so the list stays in order."
+   },
+   {
+    "tool": "Bash",
+    "target": "npm test",
+    "say": ""
+   },
+   {
+    "tool": "Read",
+    "target": "NOTES.md",
+    "say": "Two bakeries asked for this by name."
+   },
+   {
+    "tool": "Edit",
+    "target": "src/cutoff.js",
+    "say": ""
+   },
+   {
+    "tool": "Bash",
+    "target": "npm run try",
+    "say": ""
+   },
+   {
+    "tool": "Grep",
+    "target": "holiday",
+    "say": "Bank holidays have to be left out of the copy."
+   }
+  ],
+  "subs": [
+   {
+    "type": "Explore",
+    "description": "Find every place that reads an order",
+    "steps": [
+     {
+      "tool": "Grep",
+      "target": "orders",
+      "say": ""
+     },
+     {
+      "tool": "Read",
+      "target": "src/oven-list.js",
+      "say": ""
+     },
+     {
+      "tool": "Read",
+      "target": "src/labels.js",
+      "say": "Labels read the same list."
+     },
+     {
+      "tool": "Glob",
+      "target": "src/*.js",
+      "say": ""
+     },
+     {
+      "tool": "Read",
+      "target": "README.md",
+      "say": ""
+     }
+    ]
+   },
+   {
+    "type": "general-purpose",
+    "description": "Try the copy with 300 orders",
+    "steps": [
+     {
+      "tool": "Write",
+      "target": "try/three-hundred.js",
+      "say": ""
+     },
+     {
+      "tool": "Bash",
+      "target": "node try/three-hundred.js",
+      "say": "1.4 seconds before the change."
+     },
+     {
+      "tool": "Edit",
+      "target": "src/oven-list.js",
+      "say": ""
+     },
+     {
+      "tool": "Bash",
+      "target": "node try/three-hundred.js",
+      "say": "0.3 seconds now."
+     }
+    ]
+   },
+   {
+    "type": "general-purpose",
+    "description": "Write the words for the copy button",
+    "steps": [
+     {
+      "tool": "Read",
+      "target": "README.md",
+      "say": ""
+     },
+     {
+      "tool": "Grep",
+      "target": "button",
+      "say": ""
+     },
+     {
+      "tool": "Write",
+      "target": "copy.md",
+      "say": "\"Same as last week\" is what bakers say on the phone."
+     }
+    ]
+   },
+   {
+    "type": "Explore",
+    "description": "Check bank holidays in the standing orders",
+    "steps": [
+     {
+      "tool": "Grep",
+      "target": "holiday",
+      "say": ""
+     },
+     {
+      "tool": "Read",
+      "target": "src/cutoff.js",
+      "say": ""
+     },
+     {
+      "tool": "Glob",
+      "target": "data/*",
+      "say": ""
+     },
+     {
+      "tool": "Read",
+      "target": "NOTES.md",
+      "say": "Only one country is covered so far."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "project": "tandemoose",
+  "title": "Winter hours on the front page",
+  "kind": "ask",
+  "you": "Put the winter opening hours on the front page.",
+  "steps": [
+   {
+    "tool": "Read",
+    "target": "content/hours.md",
+    "say": "The winter text says closed on Mondays until March."
+   }
+  ],
+  "ask": {
+   "question": "Show the winter hours from today, or from 1 November every year?",
+   "options": [
+    "From today",
+    "Every year from 1 November"
+   ]
+  },
+  "subs": []
+ },
+ {
+  "project": "ploverbell",
+  "title": "Remind people the evening before a walk",
+  "kind": "turn",
+  "you": "Send a reminder the evening before a walk.",
+  "steps": [
+   {
+    "tool": "Read",
+    "target": "src/waitlist.js",
+    "say": ""
+   },
+   {
+    "tool": "Write",
+    "target": "src/reminder.js",
+    "say": ""
+   },
+   {
+    "tool": "Bash",
+    "target": "npm test",
+    "say": ""
+   }
+  ],
+  "answer": "The reminder is written and goes out at 18:00 the evening before. I have not switched it on. Do you want to read the text first?",
+  "subs": []
+ }
+]

@@ -1,0 +1,21 @@
+/* Start an agent (lib/agents/launch.js). Your own request first, its button right under it, so a keyboard never hides it.
+   Then the next steps of your projects as plain rows; the first one you can start is the lit one. */
+.st { display: grid; gap: var(--s-5); max-width: var(--read); margin: 0 auto; } .st > .back { justify-self: start; margin: 0 0 calc(var(--s-3) * -1); }
+.st-own, .st-next { display: grid; gap: var(--s-3); min-width: 0; }
+.st .lab .field { font-weight: 400; font-size: var(--t-body); } .st #lau-goal { min-height: 104px; }
+.st-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-3); } .st-row .field { min-width: 0; }
+.st-tick { display: flex; align-items: center; gap: var(--s-3); min-height: var(--hit-s); cursor: pointer; color: var(--ink-2); } .st-tick:has(:checked) { color: var(--ink); }
+.st fieldset { display: grid; gap: var(--s-1); border: 0; margin: 0; padding: 0; min-width: 0; } .st legend { padding: 0; margin-bottom: var(--s-1); font-weight: 600; font-size: var(--t-small); }
+.st-more { border-bottom: 1px solid var(--line); } .st-more .fold-in { display: grid; gap: var(--s-5); } .st-more .hint { margin-top: calc(var(--s-4) * -1); } .st-more .hint:empty { display: none; }
+.st-pre { display: grid; gap: var(--s-2); } .st-pre li { display: grid; grid-template-columns: 26px minmax(0, 1fr); padding-left: calc(var(--step, 0) * 18px); overflow-wrap: anywhere; } .st-pre small { display: block; color: var(--ink-2); font-size: var(--t-small); } .st-pre .thread { margin-top: .65em; }
+
+.st-next h2 { font-size: var(--t-body); } .st-next ul { min-width: 0; } .st-next:not(.all) .extra { display: none; }
+.st-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-4); padding: var(--s-1) 0; border-bottom: 1px solid var(--line); }
+.st-what { position: relative; display: grid; gap: 1px; min-width: 0; min-height: var(--hit); padding: var(--s-2) 0 var(--s-2) var(--s-4); border: 0; background: none; text-align: left; line-height: 1.4; } .st-what::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: var(--r-1); background: var(--th); } .st-what b { font-weight: 600; } .st-what span { color: var(--ink-2); font-size: var(--t-small); } .st-what:has(> .gy) { grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--s-3); padding-left: 0; } .st-what > .gy { grid-row: 1 / span 2; align-self: center; } .st-what:has(> .gy)::before { display: none; }
+.st-what em.st-br { color: var(--ink); } .st-line.cell .st-what em.st-br { color: inherit; }
+.st-what em { font-style: normal; font-weight: 500; font-size: var(--t-small); color: var(--t-green); }
+@media (hover: hover) { .st-what:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: var(--under); } } .st-what:active { opacity: .6; }
+.st-line.cell { margin-bottom: var(--s-3); padding: var(--pad); border: 0; color: var(--on-flesh); } .st-line.cell .st-what { padding: 0; } .st-line.cell .st-what::before { display: none; } .st-line.cell .st-what span { color: var(--on-flesh-2); } .st-line.cell .ghost { color: inherit; border-color: currentColor; }
+.st-wait { height: 96px; border-radius: var(--r-3); background: var(--line); opacity: .4; }
+.st[data-shut] .st-now { display: none; }
+.st-why { margin-top: calc(-1 * var(--s-1)); padding-left: calc(20px + var(--s-3)); color: var(--ink-2); } .st-line.cell .st-what em { color: inherit; }

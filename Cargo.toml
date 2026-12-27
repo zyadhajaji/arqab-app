@@ -1,0 +1,40 @@
+[package]
+name = "arqab"
+version = "0.1.0"
+edition = "2021"
+description = "Arqab: one place for all your projects, agent chats and skills."
+license = "MIT"
+
+# Starts the real program next to a planted home and checks that the demo leaves it alone.
+[[test]]
+name = "demo"
+path = "demo/isolation.rs"
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+clap = { version = "4", features = ["derive"] }
+dirs = "6"
+mime_guess = "2"
+rusqlite = { version = "0.37", features = ["bundled"] }
+rust-embed = "8"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "signal", "sync", "process", "io-util"] }
+toml = "0.9"
+walkdir = "2"
+rand = "0.9"
+# Names the Stream trait for the live SSE feed (pulse.rs); axum already pulls it in.
+futures-core = "0.3"
+# Lets jarvis.rs call Arqab's own API in process; axum already pulls it in.
+tower = { version = "0.5", features = ["util"] }
+# Passkeys (auth.rs). Pure Rust: no OpenSSL, no C code.
+base64 = "0.22"
+sha2 = { version = "0.10", features = ["oid"] }
+p256 = { version = "0.13", default-features = false, features = ["ecdsa"] }
+rsa = { version = "0.9", default-features = false, features = ["std"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

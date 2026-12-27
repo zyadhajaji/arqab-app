@@ -1,0 +1,95 @@
+/* The room itself (the Mind, the dark, the talk bar in it) is in brain.css, which index.html loads for every screen. */
+/* Home: one room, nothing under it. The next step is the only loud thing; the Mind is the only bright one. */
+@property --mx { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --my { syntax: "<number>"; inherits: true; initial-value: 0; }
+/* The brain fills the middle 55% of its own picture: the picture is sized so all of it, threads above and stem below, stands between the buttons and the talk bar. */
+#mind-host[data-at="home"] { --tall: max(330px, (100dvh - var(--top-h) - var(--word-h, 166px) - 252px) / .56); top: calc(var(--top-h) + var(--word-h, 166px) + 84px - var(--tall) * .185); height: var(--tall); max-width: 1240px; margin: 0 auto; }
+
+#mind-host[data-at="home"] > .mind { pointer-events: auto; }
+/* The talk bar is 640 wide: where the corners would meet it, they stand above it. */
+@media (min-width: 861px) and (max-width: 1320px) { .v-today .corner.corner { bottom: calc(var(--jarvis-h, 110px) + 12px); } }
+:root:has(.v-today) { --far: 0 40px 90px -20px #000; } :root[data-theme="day"]:has(.v-today) { --far: 0 40px 90px -30px rgb(29 22 24 / .5); }
+.v-today .room { position: relative; height: calc(100dvh - 1px - var(--top-h) - env(safe-area-inset-top)); min-height: 620px; pointer-events: none; transition: --mx .7s var(--ease-out), --my .7s var(--ease-out); }
+.v-today .room > * { pointer-events: auto; }
+.v-today .word { position: relative; z-index: 2; display: grid; justify-items: center; width: fit-content; max-width: min(1020px, 100% - 2 * var(--gut)); margin: 0 auto; padding-top: clamp(14px, 3.4vh, 38px); text-align: center; transform: translate3d(calc(var(--mx) * -10px), calc(var(--my) * -6px), 0); }
+.v-today .greet { min-height: 1.5em; font-size: var(--t-body); color: var(--ink-2); text-wrap: balance; } .v-today .greet b { color: var(--ink); font-weight: 600; }
+.v-today .greet :is(a, button) { padding: 0; border: 0; background: none; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: var(--under); } .v-today .greet .red { color: var(--red); } .v-today .greet :is(a, button):hover { text-decoration-color: currentColor; }
+.v-today .lead { min-width: 0; margin-top: var(--s-2); }
+.v-today .lead h1 { font-weight: 600; line-height: .98; letter-spacing: -.01em; overflow-wrap: break-word; }
+.v-today h1.big { font-size: var(--t-1); line-height: 1.15; } .v-today h1.mid { font-size: var(--t-1); line-height: 1.15; } .v-today h1.long { font-size: var(--t-2); line-height: 1.2; }
+.v-today .stand { margin-top: var(--s-2); max-width: 54ch; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; text-wrap: pretty; }
+.v-today .facts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 var(--s-4); margin-top: var(--s-3); font-size: var(--t-small); color: var(--ink-2); }
+.v-today .facts .thread, .v-today .meta .thread { margin-right: 3px; }
+.v-today .lead .acts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s-2); margin-top: var(--s-3); }
+.v-today .lead .acts .btn { min-width: 104px; } .v-today .lead .acts > .ghost { background-color: var(--wall); } .v-today .lead .acts > .why { border: 0; } .v-today .why summary { background: none; } .v-today .more { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-4); } /* the threads of the Mind pass behind the buttons */
+.v-today .lead[aria-busy] .acts { opacity: .55; }
+.v-today .after { color: var(--ink-3); } .v-today .after b { color: var(--ink); } .v-today .after a { color: var(--ink-2); } .v-today .lead > .after { margin-top: var(--s-3); }
+.v-today .why { position: relative; } .v-today .why summary { display: flex; align-items: center; min-height: var(--hit); padding: 0 var(--s-2); list-style: none; cursor: pointer; font-weight: 600; font-size: var(--t-small); color: var(--ink-2); text-decoration: underline; text-underline-offset: var(--under); text-decoration-color: var(--line-2); } .v-today .why summary::-webkit-details-marker { display: none; }
+.v-today .why > div { position: absolute; z-index: 3; top: calc(100% + 6px); right: 0; width: min(440px, 88vw); padding: var(--s-5); text-align: left; border-radius: var(--r-3); background: var(--sheet); box-shadow: var(--lift), var(--far); }
+
+.v-today .shut { display: none; } .v-today .facts a { color: inherit; text-underline-offset: var(--under); text-decoration-color: var(--line-2); } .v-today .facts b { color: var(--ink); font-weight: 600; }
+
+/* What stands round the Mind: one quiet line on each side, a list when you open it. */
+.v-today .corner { position: absolute; z-index: 1; bottom: 22px; width: clamp(230px, 23vw, 340px); } .v-today .near-l { left: var(--gut); } .v-today .near-r { right: var(--gut); }
+.v-today .near-r:not(.region, [data-open]) .foldup { margin-left: auto; }
+/* Opened, it has its own dark ground, so a name of the Mind behind it does not show through. */
+@media (min-width: 861px) { .v-today .corner:is([data-open], .region)::before { content: ""; position: absolute; z-index: -1; inset: -14px -20px -8px; background: var(--sheet); border-radius: var(--r-3); box-shadow: var(--far); } }
+.v-today .corner h2 { font-size: var(--t-body); } .v-today .region h2 { padding: var(--s-2) 0; border-bottom: 1px solid var(--line-2); } .v-today .corner h2:focus { outline: none; } .v-today .corner h2 .num { font-weight: 500; color: var(--ink-3); } .v-today .corner h2 .red { color: var(--red); font-weight: 600; }
+.v-today .corner li { padding: 9px 0; border-bottom: 1px solid var(--line); } .v-today .corner li > a { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; text-decoration: none; } .v-today .corner li > a:hover { text-decoration: underline; text-underline-offset: var(--under); }
+.v-today .near-r li { padding-left: 14px; box-shadow: inset 3px 0 var(--wall), inset 5px 0 var(--th, transparent); } .v-today .region h2 { box-shadow: 0 2px var(--th); border-color: transparent; }
+.v-today .corner .meta { min-width: 0; flex-wrap: nowrap; } .v-today .corner .on { display: inline-block; margin-top: var(--s-3); padding: 0; border: 0; background: none; font-size: var(--t-small); font-weight: 600; color: var(--ink-2); text-decoration: underline; text-underline-offset: var(--under); text-decoration-color: var(--line-2); } .v-today .corner .on:hover { color: var(--ink); text-decoration-color: currentColor; }
+.v-today .corner > .calm { padding-top: var(--s-3); } .v-today .ends { display: flex; justify-content: space-between; }
+
+.v-today .calm { color: var(--ink-3); } .v-today .meta { display: flex; align-items: center; gap: 2px var(--s-4); }
+.v-today .doing { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t-small); color: var(--ink-2); }
+/* What needs you can be long: it scrolls in its own place. */
+.v-today .needs { max-height: min(68dvh, 640px); padding-bottom: var(--s-5); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; } @media (min-width: 861px) { .v-today .near-l[data-open] { bottom: 124px; width: min(396px, 50vw - 290px - var(--gut)); } .v-today .near-l[data-open] .needs { max-height: calc(100dvh - 320px); } } /* clear of the ask bar */
+
+@media all {
+  .v-today .lead.turn > * { animation: today-turn var(--dur-4) var(--ease-out) backwards; } .v-today .lead.turn > :nth-child(n+2) { animation-delay: var(--stagger); }
+  @keyframes today-turn { from { opacity: 0; transform: translateY(14px); } }
+}
+@media (max-height: 800px) and (min-width: 861px) { .v-today .facts { margin-top: var(--s-2); } }
+@media (max-width: 860px) {
+  .v-today .corner { scroll-margin-top: calc(var(--top-h) + env(safe-area-inset-top)); } .v-today .room { height: auto; min-height: 0; perspective: none; } .v-today .word { justify-items: start; text-align: left; padding-top: var(--s-4); margin: 0; max-width: none; padding-inline: var(--gut); transform: none; }
+  .v-today .lead h1 { hyphens: auto; } .v-today .greet { text-wrap: pretty; }
+  .v-today .facts { justify-content: start; } .v-today .lead .acts { display: grid; grid-template-columns: 1fr 1fr 1fr; width: calc(100vw - 2 * var(--gut)); } .v-today .lead .acts > * { padding: 0 var(--s-2); } .v-today .lead .acts .btn { min-width: 0; } .v-today .lead .acts > a.btn { grid-column: 1 / span 2; } .v-today .lead .acts:has([data-tick]) { grid-template-columns: 1.7fr 1fr; } .v-today .why summary { justify-content: center; min-height: var(--hit); } .v-today .why > div { width: calc(100vw - 2 * var(--gut)); }
+  /* The brain has all the room between the words and the talk bar. What needs you is in the first line, who is at work in the header: nothing is said twice under it. */
+  #mind-host[data-at="home"] { --tall: clamp(260px, 100dvh - var(--top-h) - var(--word-h, 225px) - var(--jarvis-h, 88px) - var(--tabs-h) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 8px, 460px); top: calc(var(--top-h) + var(--word-h, 225px)); height: var(--tall); }
+  .v-today .word { padding-bottom: var(--s-2); }
+  .v-today .corner:not([data-open], .region) { display: none; }
+  .v-today .corner:is([data-open], .region) { position: fixed; z-index: 10; inset: calc(var(--top-h) + env(safe-area-inset-top)) 0 calc(var(--tabs-h) + env(safe-area-inset-bottom)); width: auto; padding: 0 var(--gut) var(--s-5); overflow: auto; overscroll-behavior: contain; background: var(--wall); }
+  .v-today .corner h2 { position: sticky; z-index: 1; top: 0; display: flex; align-items: center; gap: var(--s-2); padding: var(--s-2) 0 !important; background: var(--wall); font-size: var(--t-2) !important; } .v-today .corner .foldup { font-size: inherit; font-weight: 600; pointer-events: none; } .v-today .corner .foldup::after { display: none; }
+  .v-today .corner .shut.shut { display: inline-flex; margin-left: auto; font-size: var(--t-body); font-weight: 500; } .v-today .region .ends button { display: none; }
+  .v-today .corner li > a { padding: 10px 0; } .v-today .corner .on { min-height: var(--hit); } .v-today .corner .need-n.need-n { display: flex; align-items: center; min-height: var(--hit); padding: 0; white-space: normal; }
+  .v-today .greet :is(a, button) { display: inline-block; min-height: 44px; line-height: 24px; padding-block: 10px; margin-block: -10px; } .v-today .lead { margin-top: var(--s-3); } /* the thumb gets 44px, the line keeps its height */
+  .v-today .after a { display: inline-block; padding: 12px 0; margin: -12px 0; } .v-today .near-l[data-open] { width: auto; } .v-today .needs.needs { max-height: none; overflow: visible; mask-image: none; padding: 0; } .v-today .facts a { min-height: var(--hit); display: inline-flex; align-items: center; margin-block: -8px; }
+  .v-today .room { padding-bottom: calc(var(--jarvis-h, 110px) + var(--s-5)); }
+}
+
+/* ---------- a conversation in the room ---------- */
+/* The move and the corners step back, the Mind stands aside with the cited area lit, and the answer reads beside it.
+   panel.js sets data-talk inside a view transition, so everything glides; without one it is simply there. */
+:root[data-talk] .v-today .room > * { visibility: hidden; opacity: 0; }
+:root[data-talk]:has(.v-today) .jarvis { display: flex; flex-direction: column; }
+:root[data-talk]:has(.v-today) .jarvis > .jv-talk { flex: 1; min-height: 0; max-height: none; align-content: start; }
+:root[data-talk] #mind-host[data-at="home"] :is(.mind-areas, .mind-lines) { visibility: hidden; }
+@media (min-width: 861px) {
+  :root[data-talk]:has(.v-today) .jarvis { inset: var(--top-h) 0 0 auto; margin: 0; width: min(47vw, 760px); padding: clamp(28px, 9vh, 96px) max(var(--gut), 47vw - 700px) var(--s-4) 0; gap: var(--s-3); }
+  :root[data-talk]:has(.v-today) .jarvis.jarvis::before { inset: 0 0 0 -72px; opacity: 1; mask: linear-gradient(90deg, #0000, #000 72px); }
+  /* The brain's own middle is 46.5% down its picture. It moves to the middle of the free half. */
+  :root[data-talk] #mind-host[data-at="home"] { transform-origin: 50% 46.5%; transform: translate(-24vw, calc((100dvh - var(--top-h)) * .47 - var(--word-h, 166px) - 84px - var(--tall) * .28)) scale(.92); }
+}
+@media (max-width: 860px) {
+  :root[data-talk]:has(.v-today) { --aside: 27dvh; &:has(.jv-card:not([data-over])) { --aside: 15dvh; } }
+  :root[data-talk]:has(.v-today) #mind-room { position: fixed; }
+  :root[data-talk] #mind-host[data-at="home"] { top: var(--top-h); height: var(--aside); }
+  :root[data-talk]:has(.v-today) .jarvis { top: calc(var(--top-h) + var(--aside)); padding-top: var(--s-2); }
+  :root[data-talk]:has(.v-today) .jarvis.jarvis::before { inset: 0; opacity: 1; mask: none; }
+}
+
+/* A message to send: what you do with it stands over it. */
+.help .paste .acts { margin-bottom: var(--s-3); } .help .paste .acts .ghost { float: none; margin: 0; } .sheet.job .help .fill + .fill { margin-top: 0; }
+/* Two buttons on a phone: what helps is the wider one, also when there is no link beside them. */
+@media (max-width: 860px) { .v-today .lead .acts:not(:has(> :nth-child(3))) { grid-template-columns: 5fr 3fr; } .v-today .lead .acts:not(:has(> :nth-child(3))) > * { grid-column: auto; } }
+/* A name is never cut. */ .v-today .corner li > a { white-space: normal; overflow: visible; overflow-wrap: anywhere; }

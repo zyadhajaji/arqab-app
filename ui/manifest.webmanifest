@@ -1,0 +1,16 @@
+{
+  "name": "Arqab",
+  "short_name": "Arqab",
+  "description": "Your company's brain: the next move, the money, and the agents at work.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0c0e",
+  "theme_color": "#0d0c0e",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }],
+  "shortcuts": [
+    { "name": "Today", "url": "/#/" },
+    { "name": "Brain", "url": "/#/brain" },
+    { "name": "Agents", "url": "/#/agents" },
+    { "name": "Money", "url": "/#/money" }
+  ]
+}

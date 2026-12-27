@@ -1,0 +1,79 @@
+/* Talking to Arqab: quiet type over whatever is behind it. No bubbles, no boxes; the wall's own colour carries the text. */
+.jarvis {
+  position: fixed; z-index: 9; inset: auto calc(100% - 100vw) 0 0; margin: 0 auto; width: min(640px, 100%);
+  display: grid; gap: var(--s-2); padding: var(--s-4) var(--s-5) calc(var(--s-3) + env(safe-area-inset-bottom)); color: var(--ink); isolation: isolate;
+
+  /* What keeps the words readable over the brain. It is solid behind the text and only fades past its edges. */
+  &::before { content: ""; position: absolute; z-index: -1; inset: -28px -40px 0; background: var(--wall); opacity: .92; mask: linear-gradient(#0000, #000 28px), linear-gradient(90deg, #0000, #000 40px calc(100% - 40px), #0000); mask-composite: intersect; pointer-events: none; }
+  p, dd, li { overflow-wrap: anywhere; }
+
+  .jv-talk { max-height: min(48dvh, 460px); scroll-padding: 4px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; display: grid; align-content: start; gap: var(--s-3); padding: 2px 2px var(--s-3); &:focus { outline: none; } }
+  .jv-heard { color: var(--ink-2); font-size: var(--t-small); font-weight: 500; &:has(span:empty) { display: none; } }
+  /* While you talk it is one line, and the newest words are the ones in view. */
+  .jv-heard[data-live] { display: flex; justify-content: flex-end; width: fit-content; max-width: 100%; overflow: hidden; white-space: nowrap; font-size: var(--t-2); font-weight: 600; color: var(--ink); span { flex: none; } }
+  .jv-answer { font-size: var(--t-body); line-height: 1.45; text-wrap: pretty; transition: color var(--dur-2); &:empty { display: none; }
+    > * + * { margin-top: var(--s-3); } h2, h3, h4 { font-size: 1em; font-weight: 600; } ul, ol { padding-left: 1.2em; list-style: revert; } li::marker { color: var(--ink-3); }
+    pre { overflow: auto; font-size: var(--t-small); } table { font-size: var(--t-small); border-collapse: collapse; } td, th { padding: 4px 12px 4px 0; text-align: left; border-bottom: 1px solid var(--line); } }
+  &[data-lit] .jv-answer { color: var(--ink-3); }
+  .jv-src { display: flex; flex-wrap: wrap; gap: 2px var(--s-4); font-size: var(--t-small); color: var(--ink-2); &:empty { display: none; } }
+  .jv-foot, .jv-did { font-size: var(--t-small); color: var(--ink-3); &:empty { display: none; } } .jv-did { color: var(--ink-2); }
+  .jv-foot .error { font-size: var(--t-body); font-weight: 500; }
+  .jv-cards { display: grid; gap: var(--s-3); &:empty { display: none; } }
+  .jv-before { font-size: var(--t-small); color: var(--ink-2); > div > * + * { margin-top: var(--s-2); } .jv-q { font-weight: 600; color: var(--ink); } > div > .jv-q:not(:first-child) { margin-top: var(--s-4); } ul, ol { padding-left: 1.2em; list-style: revert; } }
+
+  /* The one thing here that is an object: a slip of paper asking for a yes. */
+  .jv-card { background: var(--sheet); border-radius: var(--r-3); box-shadow: var(--lift); padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-3);
+    h2:focus { outline: none; } dl { display: grid; gap: var(--s-2); } dl > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: var(--s-3); } dt { color: var(--ink-3); font-size: var(--t-small); line-height: 1.75; } dd { white-space: pre-wrap; } dd ul { white-space: normal; }
+    .ag-odd { font: 600 .75em var(--mono); border: 1px solid currentColor; padding: 0 3px; }
+    &[data-over] { background: none; box-shadow: none; padding: 0; dl { display: none; } h2 { font-size: var(--t-body); } color: var(--ink-2); } }
+  .jv-yn { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+  /* However long the card, its two answers stay in reach. */
+  .jv-card .jv-yn { position: sticky; z-index: 1; bottom: 0; margin: 0 calc(var(--s-5) * -1) calc(var(--s-4) * -1); padding: var(--s-2) var(--s-5) var(--s-4); background: var(--sheet); }
+  .jv-card[data-over] .jv-yn { position: static; margin: 0; padding: 0; background: none; }
+  .jv-notice { display: grid; gap: var(--s-3); padding: var(--s-3) 0; border-top: 1px solid var(--line-2); &[hidden] { display: none; } }
+
+  /* What the box found: a solid sheet above the line, over whatever is being read. */
+  .jv-find { position: absolute; z-index: 2; inset: auto 0 calc(100% + 6px); max-height: min(56dvh, 520px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: var(--s-2); background: var(--sheet); box-shadow: var(--lift); border: 1px solid var(--line); border-radius: var(--r-3); &[hidden] { display: none; }
+    a { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-4); min-height: var(--hit); padding: 7px var(--s-3); border-radius: var(--r-2); text-decoration: none; } a > span { min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+    small { flex: none; max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t-small); color: var(--ink-2); } a[aria-selected="true"] { background: var(--wall-deep); } a:hover { background: var(--wall-deep); }
+    mark { background: none; color: inherit; font-weight: 600; } }
+  .jv-say { padding: 6px var(--s-3); font-size: var(--t-small); color: var(--ink-2); }
+  .jv-row { position: relative; display: flex; align-items: center; gap: var(--s-1); height: 56px; padding: 0 6px; border-radius: 28px; background: var(--sheet); border: 1px solid var(--line-2); box-shadow: var(--lift); &:focus-within { border-color: var(--ink); } }
+  .jv-mic { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 0; background: var(--key); color: var(--on-key); transition: background-color var(--dur-1), color var(--dur-1); svg { width: 24px; height: 24px; } &:hover { filter: brightness(1.06); }
+    &[data-off] { background: none; color: var(--ink-3); } }
+  .jv-line { position: relative; flex: 1; min-width: 0; margin-left: var(--s-2); }
+  .jv-line input { width: 100%; height: 48px; padding: 0 2px; background: none; border: 0; border-radius: 0; font-size: var(--t-body); &::placeholder { color: var(--ink-3); opacity: 1; } &:focus { outline: none; } }
+  /* A line only while it listens or speaks; at rest the box is the line. */
+  .jv-string { opacity: 0; position: absolute; inset: auto 0 -5px; width: 100%; height: 24px; overflow: visible; pointer-events: none; path { fill: none; stroke: var(--line-2); stroke-width: 1.5; } circle { fill: var(--ink); } }
+  &:is([data-state="listening"], [data-state="speaking"]) .jv-string { opacity: 1; }
+  &:is([data-state="listening"], [data-state="speaking"]) .jv-string path { stroke: var(--ink); stroke-width: 2.5; }
+  .iconbtn { width: var(--hit); height: 44px; }
+  .jv-mute[aria-pressed="true"] { color: var(--ink); }
+  .jv-status { display: flex; justify-content: space-between; gap: var(--s-4); min-height: 1.5em; padding-left: 60px; font-size: var(--t-small); color: var(--ink-2); }
+  &[data-hot] .jv-status span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--ink); }
+  .jv-ends { display: flex; gap: var(--s-4); }
+  .jv-link { padding: 0; border: 0; background: none; color: var(--ink-2); text-decoration: underline; text-underline-offset: var(--under); white-space: nowrap; font-size: var(--t-small); &:hover { color: var(--ink); } }
+
+  .jv-sheet { position: fixed; inset: auto max(16px, calc(50vw - 296px)) calc(var(--jarvis-row, 104px) + env(safe-area-inset-bottom)) auto; width: min(420px, calc(100vw - 32px)); max-height: min(70dvh, 640px); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; margin: 0; padding: var(--s-5); border: 0; border-radius: var(--r-3); background: var(--sheet); color: var(--ink); box-shadow: var(--lift);
+    &:popover-open { display: grid; gap: var(--s-3); justify-items: start; } h2:not(:first-child) { margin-top: var(--s-3); padding-top: var(--s-4); border-top: 1px solid var(--line); width: 100%; } .lab { width: 100%; }
+    @starting-style { &:popover-open { opacity: 0; translate: 0 8px; } } transition: opacity var(--dur-2), translate var(--dur-2) var(--ease-out); }
+  .jv-check { display: flex; gap: var(--s-3); cursor: pointer; input { margin-top: 2px; } b { display: block; font-weight: 600; } small { font-size: var(--t-small); color: var(--ink-3); } }
+}
+/* Dark words on a light wall need a denser ground to stay above 4.5:1 whatever is behind. */
+[data-theme="day"] .jarvis::before { opacity: .96; }
+::highlight(arqab-saying) { color: var(--ink); }
+
+/* Screens that scroll keep their last lines clear of it, and get a solid ground: text over text is unreadable. */
+:root:has(.jarvis) main:not(.bleed) { padding-bottom: calc(var(--jarvis-h, 110px) + 72px); }
+:root:has(.jarvis):not(:has(main.bleed)) .jarvis::before { opacity: 1; inset: -20px calc(50% - 50vw) 0; mask: linear-gradient(#0000, #000 20px); }
+:root:has(.jarvis) .toasts { bottom: calc(var(--jarvis-h, 110px) + 12px); }
+
+@media (max-width: 860px) {
+  [data-theme] .jarvis::before { opacity: 1; } :root:has(.jarvis) main:not(.bleed) { padding-bottom: calc(var(--jarvis-h, 58px) + 32px); } :root:has(.jarvis):not(:has(main.bleed)) .jarvis::before { inset: -8px 0 0; mask: linear-gradient(#0000, #000 8px); }
+  :root:has(.jarvis) .toasts { bottom: calc(var(--jarvis-h, 110px) + var(--tabs-h) + 12px + env(safe-area-inset-bottom)); }
+  .jarvis { bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom)); padding: 2px var(--gut) 4px; gap: var(--s-1);
+    &::before { inset: -8px 0 0; opacity: 1; mask: linear-gradient(#0000, #000 8px); }
+    .jv-talk { max-height: 44dvh; &:has(.jv-card:not([data-over])) { max-height: 62dvh; } } .jv-status { padding-left: 0; &:has(> span:first-child:empty):not(:has(button:not([hidden]))) { display: none; } } .jv-line { margin-left: var(--s-1); } .jv-card { padding: var(--s-4); .jv-yn { margin-inline: calc(var(--s-4) * -1); padding-inline: var(--s-4); } dl > div { grid-template-columns: 1fr; gap: 0; } }
+    .jv-row { gap: var(--s-1); height: 44px; padding: 0 1px; } .jv-line input { height: 44px; } .jv-find a { min-height: var(--hit); align-items: center; } .jv-link { min-height: 32px; }
+    .jv-sheet { inset: auto 0 0; width: 100%; max-height: 80dvh; padding-bottom: calc(var(--s-5) + env(safe-area-inset-bottom)); } }
+}

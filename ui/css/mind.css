@@ -1,0 +1,42 @@
+/* The Mind (lib/mind). It stands on the page's own wall: dark at night, bright by day. */
+.mind { --m-ink: var(--ink); --m-ink-2: var(--ink-2); position: relative; width: 100%; height: 100%; min-height: 320px; overflow: hidden; background: var(--wall); color: var(--m-ink); isolation: isolate; container-type: size; }
+.mind-view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; cursor: grab; transition: opacity 900ms var(--ease-out); }
+.mind[data-ready] .mind-view { opacity: 1; }
+.mind[data-held] .mind-view { cursor: grabbing !important; }
+img.mind-view { object-fit: contain; cursor: default; }
+.mind-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.mind-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mind-lines path { fill: none; stroke: var(--ink); stroke-width: 1; stroke-opacity: .2; transition: stroke-opacity var(--dur-2); }
+.mind-lines path[data-on] { stroke-opacity: .8; }
+
+.mind-areas, .mind-things { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 600ms 500ms; }
+.mind[data-ready] :is(.mind-areas, .mind-things) { opacity: 1; }
+.mind-area { position: absolute; left: 0; top: 0; display: grid; gap: 1px; justify-items: start; padding: 0; min-height: 40px; max-width: 200px; text-align: left; background: none; border: 0; color: var(--m-ink); pointer-events: auto; cursor: pointer; }
+.mind-area[data-side="l"] { text-align: right; justify-items: end; }
+.mind-area[data-side="r"] span { padding-left: 16px; }
+.mind-area b { font-size: var(--t-body); line-height: 22px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; border-bottom: 2px solid transparent; }
+.mind-area span { font-size: var(--t-tiny); line-height: 16px; color: var(--m-ink-2); font-variant-numeric: tabular-nums; }
+.mind[data-slim] .mind-area b::before { margin-right: 5px; } .mind-area b::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--c); }
+.mind-area:is(:hover, [data-hover], [aria-pressed="true"]) b { border-bottom-color: var(--c); }
+.mind[data-focus] .mind-area[aria-pressed="false"]:not(:hover, [data-hover], :focus-visible) b, .mind-area[data-back] b { color: var(--m-ink-2); }
+.mind-area:focus-visible, .mind-thing:focus-visible { outline: 2px solid var(--m-ink); outline-offset: 3px; border-radius: var(--r-1); }
+
+.mind-thing, .mind-tip { position: absolute; left: 0; top: 0; font-size: var(--t-small); line-height: 20px; white-space: nowrap; color: var(--m-ink); }
+.mind-thing { min-height: 28px; padding: 4px 6px 4px 26px; background: none; border: 0; pointer-events: auto; cursor: pointer; }
+.mind-thing.flip { padding: 4px 26px 4px 6px; }
+.mind-thing span, .mind-tip { background: color-mix(in srgb, var(--wall) 82%, transparent); padding: 1px 6px; border-radius: var(--r-1); }
+.mind-thing:is(:hover, [aria-current="true"]) span { background: var(--c); color: var(--wall); }
+.mind-thing[data-quiet]:not(:hover, :focus-visible, [aria-current="true"]) span { opacity: 0; }
+.mind-thing[data-quiet] { z-index: 0; } .mind-thing:is(:hover, :focus-visible, [aria-current="true"]) { z-index: 2; }
+.mind-tip { pointer-events: none; }
+.mind.bare :is(.mind-areas:not(:focus-within), .mind-lines) { opacity: 0; pointer-events: none; } .mind.bare .mind-area { pointer-events: none; }
+
+/* A phone, or no WebGL: the names become one row under the picture. */
+.mind:is([data-slim], .flat) .mind-lines { display: none; }
+.mind:is([data-slim], .flat) .mind-areas { inset: auto 0 0; display: flex; justify-content: space-between; gap: 2px; padding: 8px var(--gut) 8px; overflow-x: auto; scrollbar-width: none; pointer-events: auto; overscroll-behavior-x: contain; }
+.mind:is([data-slim], .flat) .mind-area { position: static; flex: none; min-height: 44px; padding: 2px 0; text-align: left; justify-items: start; }
+.mind[data-slim]:not(.flat) .mind-areas { left: 0; right: 0; width: 100%; box-sizing: border-box; gap: clamp(2px, 2vw, 8px); } .mind[data-slim]:not(.flat) .mind-area { min-width: 0; }
+.mind.flat .mind-areas { justify-content: safe center; }
+.mind.flat .mind-things { inset: auto 0 72px; display: flex; flex-wrap: wrap; justify-content: center; max-height: 40%; overflow-y: auto; } .mind.flat .mind-thing { position: static; padding: 4px; }
+[data-motion="off"] .mind * { transition: none; }

@@ -1,0 +1,138 @@
+/* ---------- the room, shared by Home and the Mind view; index.html loads this file for every screen ---------- */
+/* The wall of agents stands above the talk bar, not behind it. */
+:root:has(.jarvis) .floor.floor { padding-bottom: var(--jarvis-h, 110px); }
+/* One canvas for the whole app (lib/brain/host.js), behind the page. The screen says where it stands. */
+#mind-room { position: absolute; z-index: 0; inset: 0 0 auto; height: 100dvh; min-height: 720px; overflow: clip; pointer-events: none; }
+#mind-host { position: absolute; inset: 0 0 auto; } #mind-host > .mind { background: none; min-height: 0; }
+:root[data-first] #mind-host[hidden] { display: block; } #mind-host:not([data-ready]) :is(.mind-areas, .mind-things, .mind-lines) { visibility: hidden; }
+.mind-wait { position: absolute; inset: 0; width: 100%; height: 100%; background: url("/assets/mind/still.webp") 50% / contain no-repeat; mask: radial-gradient(farthest-side, #000 66%, #0000); transition: opacity 700ms 700ms var(--ease-out); } #mind-host[data-ready] > .mind-wait { opacity: 0; }
+[data-theme="day"] .mind-wait { background-image: url("/assets/mind/still-day.webp"); }
+@media (min-width: 861px) { :root:has(.v-brain) .jarvis::before { inset-inline: 0; } :root[data-room]:has(.v-brain.away) .jarvis::before { inset-inline: -40px; } }
+@media (min-width: 861px) { :root[data-room]:not(:has(.v-brain.away)) .jarvis:has(> .jv-talk[hidden])::before { opacity: 0; } } /* nothing to read: nothing to darken */
+#mind-host .mind-view { mask: radial-gradient(farthest-side, #000 66%, #0000); } /* its light fades into the page: no edge of a picture anywhere */
+/* Between Home and the Brain, and between the two views, the Mind walks to its new place. */
+:root:active-view-transition #mind-host:not([hidden]) { view-transition-name: mind; } :root:active-view-transition .jarvis { view-transition-name: talk; } :root:active-view-transition:has([data-mind]) #view { view-transition-name: screen; } /* or the Mind would be laid over the cells it hangs behind */
+::view-transition-group(mind) { animation-duration: var(--dur-5); animation-timing-function: var(--ease-emphasized); } ::view-transition-old(mind), ::view-transition-new(mind) { height: 100%; object-fit: cover; }
+
+/* Brain: one wall, two views. "Mind": hung in depth round the 3D brain. "Map": flat, over the seated figure.
+   Paper and thread; the controls stay as quiet as pencil marks. */
+.v-brain {
+  --spring: linear(0, .32 12%, .82 26%, 1.06 40%, 1.035 54%, .992 72%, 1);
+  --fig-line: var(--ink); --fig-dark: var(--ink); --fig-cloth: var(--sheet); --fig-skin: color-mix(in srgb, var(--sheet) 82%, var(--t-ochre)); --fig-seam: var(--ink-3); --fig-shade: var(--wall-deep);
+  --paper: var(--sheet); --paper-2: var(--sheet-2);
+  position: relative; height: calc(100dvh - var(--top-h) - env(safe-area-inset-top)); min-height: 620px;
+}
+[data-theme="night"] .v-brain { --fig-dark: var(--wall-deep); --fig-cloth: var(--sheet-2); --fig-skin: color-mix(in srgb, var(--wall) 46%, color-mix(in srgb, var(--ink) 62%, var(--t-ochre))); --fig-seam: var(--line-2);
+  --paper: color-mix(in srgb, var(--sheet-2) 88%, var(--ink)); --paper-2: color-mix(in srgb, var(--sheet) 91%, var(--ink)); }
+
+/* Controls */
+.v-brain .bar { position: absolute; z-index: 4; inset: 0 0 auto; display: flex; align-items: center; gap: var(--s-2); padding: 8px 26px; pointer-events: none; }
+.v-brain .bar > * { pointer-events: auto; }
+.v-brain .bar .field { min-height: var(--hit); padding-block: 4px; font-size: var(--t-small); }
+.v-brain .bar .find { width: 230px; } .v-brain .bar select { width: auto; max-width: 180px; }
+.v-brain .b-filter .slim { display: none; } @media (max-width: 860px) { .v-brain .b-filter .slim { display: inline; } .v-brain .b-filter .wide { display: none; } }
+.v-brain .modes { margin-left: auto; }
+.v-brain .bar .chip { min-height: var(--hit); } .v-brain .bar > .chip { background: var(--wall); }
+.v-brain .zooms { display: flex; background: var(--wall); } .v-brain .zooms .iconbtn { font-size: var(--t-2); } .v-brain .zooms .iconbtn:disabled { opacity: .4; }
+
+
+/* The wall */
+.v-brain .stage { position: absolute; inset: 0; overflow: clip; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.v-brain .stage.grab { cursor: grabbing; } .v-brain .stage:focus-visible { outline-offset: -2px; }
+.v-brain .world { position: absolute; z-index: 1; inset: 0; }
+.v-brain .plane { position: absolute; z-index: var(--z); left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; } .v-brain .world.moving .plane { will-change: transform; }
+.v-brain .fig { position: absolute; pointer-events: none; } .v-brain .figure { display: block; width: 100%; height: 100%; stroke-linecap: round; stroke-linejoin: round; }
+#mind-host[data-at="brain"] { transform-origin: 0 0; } #mind-host[data-at="brain"] :is(.mind-areas, .mind-things, .mind-lines) { display: none; }
+.v-brain canvas { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; } /* threads pass behind the cells, so they never cross a word */
+.v-brain .arealabel { position: absolute; padding: 4px 0; border: 0; background: none; color: color-mix(in srgb, var(--th) 78%, var(--ink)); font-size: var(--t-small); line-height: 1.2; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v-brain .arealabel:hover, .v-brain .arealabel[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: var(--under); }
+.v-brain .bare { position: absolute; inset: 24% 24px auto; text-align: center; color: var(--ink-2); }
+
+/* A project on the wall: a small lit cell in its area's colour. Now shines, the rest glows, what has no area is nearly dark. */
+.v-brain .clip { --g: 46%; position: absolute; display: block; border: 0; border-radius: var(--c); text-align: left; color: var(--on-flesh); rotate: var(--r); scale: var(--s); transform: skewY(var(--sk, 0deg)); overflow: hidden;
+  /* The body of cells.js in plain CSS: lit from the upper left, as strong as --g. There can be sixty. */
+  background: linear-gradient(165deg, color-mix(in oklab, var(--th) calc(5% + var(--g) * .46), var(--flesh)), color-mix(in oklab, var(--th) calc(4% + var(--g) * .2), var(--flesh)) 62%, color-mix(in oklab, var(--th) calc(4% + var(--g) * .3), var(--flesh)));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--th) var(--g), transparent), inset 0 2px 9px color-mix(in oklab, var(--th) var(--g), transparent), 0 10px 20px -10px rgb(0 0 0 / .6); transition: scale 420ms var(--spring), rotate 420ms var(--spring), transform 420ms var(--spring), opacity var(--dur-2); }
+.v-brain .clip.inked { --g: 88%; } .v-brain .clip.plain { --g: 30%; }
+.v-brain .clip.loose { --g: 0%; box-shadow: inset 0 0 0 1px var(--line); background: var(--flesh); color: var(--on-flesh-2); }
+/* A project's cell carries its fold (lib/fold.js) in the lower right corner, under the words. */
+.v-brain .clip > .gy { position: absolute; right: 5px; bottom: 5px; width: 30px; height: 30px; pointer-events: none; } .v-brain .clip > .gy::before { display: none; } .v-brain .clip > .gy ~ * { z-index: 1; }
+.v-brain .clip .ttl { position: absolute; right: 0; /* a button centres its text; a name starts at the top */ font-weight: 500; } .v-brain .clip .ttl > span { display: block; white-space: nowrap; }
+.v-brain .clip .mt { position: absolute; inset: auto 0 0; padding: inherit; padding-top: 0; font-size: var(--t-tiny); line-height: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--on-flesh-2); }
+.v-brain .clip .whose { color: color-mix(in oklab, var(--th) 62%, var(--on-flesh)); font-weight: 600; } .v-brain .clip .whose::after { content: ", "; }
+/* Too narrow for both: whose it is on one line, how it stands on the next. */
+.v-brain .clip.two :is(.whose, .fact > span) { display: block; } .v-brain .clip.two .whose::after { content: none; } .v-brain .clip.two .fact > span::first-letter { text-transform: uppercase; }
+.v-brain .clip.on .fact, .v-brain .clip .live:empty { display: none; } .v-brain .clip .live { font-weight: 600; color: var(--on-flesh); }
+/* The Map: what slips is lit and says why, the rest steps back. */
+.v-brain[data-mode="map"] .clip .mt :not(.why) { display: none; } .v-brain[data-mode="map"] .clip.slips { --g: 88%; } .v-brain[data-mode="map"] .clip.slips .why { font-weight: 600; color: var(--on-flesh); }
+.v-brain[data-mode="map"] .clip.calm { --g: 12%; } .v-brain[data-mode="map"] .clip.calm .ttl { color: var(--on-flesh-2); }
+.v-brain[data-mode="map"] :is(.b-thinks, .b-knows), .v-brain[data-mode="mind"] .b-slips { display: none; } .v-brain a.rowbtn { color: inherit; text-decoration: none; }
+.v-brain .clip.stack { background: var(--wall); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); .mt { color: var(--ink-3); } }
+.v-brain .clip.memory { --g: 24%; } .v-brain .clip.k-goal, .v-brain .clip.k-question { --g: 70%; }
+.v-brain .clip .ask { position: absolute; right: 9px; top: 8px; font-size: 16px; line-height: 18px; font-weight: 600; color: var(--th); }
+.v-brain .clip.far { visibility: hidden; opacity: 0; } .v-brain .world.close .clip.far, .v-brain .clip.far.open { visibility: visible; opacity: 1; }
+.v-brain .filtered .clip:not(.hit):not(.open) { opacity: .16; } .v-brain .filtered .clip.hit { z-index: 1; --g: 88%; }
+.v-brain .stage .clip.open, .v-brain .stage .clip:focus-visible { z-index: 1; rotate: 0deg; transform: none; scale: calc(var(--s) * 1.08); opacity: 1; }
+@media (hover: hover) { .v-brain .stage .clip:hover { z-index: 1; rotate: 0deg; transform: none; scale: calc(var(--s) * 1.08); opacity: 1; } }
+
+/* On a wide page the list stands open beside the wall, so nothing has to be opened to see what slips and what it is worth. */
+.v-brain .b-side { display: none; } .v-brain :is(.panel, .found, .b-side) .slip .say { font-size: var(--t-small); font-weight: 400; line-height: 1.4; color: var(--ink); } .v-brain .slip .worth { font-size: var(--t-small); font-weight: 600; }
+/* Not narrower: the wall beside it would fall to the phone's layout (860 px), and the ask bar would lie on the list. */
+@media (min-width: 1320px) {
+  .v-brain[data-mode="map"]:not([data-finding]) .stage { right: min(420px, 31vw); } .v-brain[data-mode="map"]:not([data-finding]) .b-slips { display: none; }
+  .v-brain[data-mode="map"]:not([data-finding]) .b-side { display: block; position: absolute; z-index: 2; inset: 64px 0 0 auto; width: min(420px, 31vw); overflow: auto; padding: var(--s-4) var(--s-5) var(--s-6); }
+  .v-brain .b-side .read { padding: 0; } .v-brain .b-side h2 { font-size: var(--t-2); font-weight: 600; margin-bottom: var(--s-3); }
+}
+/* The one line over the wall: on the Mind what is new, on the Map what slips. */
+.v-brain .b-line { position: absolute; z-index: 3; top: 56px; left: 26px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); max-width: calc(100% - 52px); } .v-brain .b-line .link { min-height: var(--hit-s); padding: 0; text-align: left; } .v-brain .b-line :is(.b-news, .b-slips) { font-weight: 600; color: var(--ink); }
+.v-brain .b-line .b-news:disabled { opacity: 1; font-weight: 500; text-decoration: none; cursor: default; } .v-brain .b-line .b-last { color: var(--ink-2); font-weight: 400; } .v-brain .b-line [hidden], .v-brain[data-mode="map"] .b-line :is(.b-news, .b-last), .v-brain[data-finding] .b-line { display: none; }
+/* What is new: its cell shines, and its thread ends in a light on the fold of its area. */
+.v-brain .clip.new { --g: 100%; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--th), #fff 30%), inset 0 2px 12px var(--th), 0 0 26px -6px var(--th), 0 10px 20px -10px rgb(0 0 0 / .6); } .v-brain .clip.new.loose { --th: var(--ink); --g: 26%; color: var(--on-flesh); background: linear-gradient(165deg, color-mix(in oklab, var(--ink) 24%, var(--flesh)), var(--flesh) 70%); }
+.v-brain .spark { position: absolute; width: 44px; height: 44px; margin: -22px; border-radius: 50%; cursor: pointer; background: radial-gradient(circle, #fff 0 9%, color-mix(in oklab, var(--th), #fff 45%) 15%, color-mix(in srgb, var(--th) 62%, transparent) 30%, transparent 66%); animation: spark 2600ms var(--wait) ease-in-out infinite; } .v-brain .filtered .spark, .v-brain[data-finding] .spark { opacity: 0; pointer-events: none; }
+@keyframes spark { 50% { scale: 1.28; opacity: .72; } }
+
+/* On the floor, either side of the talk bar: what it thinks, and what it knows */
+.v-brain .corners { position: absolute; z-index: 3; inset: auto 26px 30px; display: flex; justify-content: space-between; pointer-events: none; } .v-brain .corners > * { pointer-events: auto; }
+@media (min-width: 861px) and (max-width: 1080px) { .v-brain .corners { bottom: calc(var(--jarvis-h, 88px) + 8px); } }
+.v-brain .say { font-weight: 600; line-height: 1.35; } .v-brain .why { line-height: 1.45; color: var(--ink-2); }
+.v-brain .thoughtlist > li { display: grid; gap: var(--s-2); padding: var(--s-4) 0; border-top: 1px solid var(--line); } .v-brain .thoughtlist > li:first-child { border-top: 0; padding-top: 0; } .v-brain .thoughtlist .act { justify-self: start; }
+.v-brain .ev a { display: block; padding: 6px 0; } .v-brain .ev li { padding: 0 0 0 14px; line-height: 1.4; border-left: 2px solid var(--line-2); }
+
+/* What was found: a plain list right under the box. The cells step back while it is there; the brain stays, with the area lit. */
+.v-brain .found { position: absolute; z-index: 5; top: 60px; left: 26px; width: min(420px, 42vw); max-height: calc(100% - 60px - 128px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.v-brain .found header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-2) 0; background: var(--wall); } .v-brain .found h2 { min-width: 0; } .v-brain .found .rowbtn { min-height: var(--hit); padding: 4px 0; align-items: center; } .v-brain .found .rows > li { padding: 4px 0; } .v-brain .found > .meta { padding: var(--s-3) 0; }
+.v-brain .stage :is(.plane, canvas) { transition: opacity var(--dur-2); } .v-brain[data-finding] .stage :is(.plane:not(:has(.fig)), canvas, .arealabel) { opacity: 0; visibility: hidden; }
+
+/* Reading panel */
+.v-brain .panel { position: absolute; z-index: 8; inset: 62px 0 0 auto; width: min(430px, 42vw); overflow: auto; overscroll-behavior: contain; background: var(--sheet); box-shadow: var(--lift); }
+.v-brain .panel header { position: sticky; top: 0; z-index: 1; display: flex; align-items: start; justify-content: space-between; gap: var(--s-4); padding: var(--s-5) var(--s-5) var(--s-3); background: var(--sheet); }
+.v-brain .panel h2 { font-size: var(--t-2); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; min-width: 0; } .v-brain .panel h2:focus { outline: none; }
+.v-brain .read { padding: 0 var(--s-5) var(--s-7); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); overflow-wrap: anywhere; } .v-brain .read h3 { margin-top: var(--s-4); font-size: var(--t-body); }
+.v-brain .where { color: var(--ink-2); } .v-brain .brief, .v-brain .full, .v-brain .editform { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); } .v-brain .read :is(.brief, .full) ul { list-style: disc; padding-left: 1.2em; } .v-brain .read ol { list-style: decimal; padding-left: 1.4em; }
+.v-brain .read pre { overflow: auto; }
+.v-brain .rowbtn { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: var(--s-4); padding: 0; border: 0; background: none; text-align: left; } .v-brain .rowbtn:hover .nm { text-decoration: underline; text-underline-offset: var(--under); } .v-brain .rowbtn .nm { font-weight: 600; min-width: 0; overflow-wrap: anywhere; } .v-brain .rowbtn .meta { flex: none; }
+.v-brain .textbtn { padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: var(--under); }
+
+@media (max-width: 1239.98px) { .v-brain[data-view] .panel { position: fixed; top: calc(var(--top-h) + 62px); } }
+@media (max-width: 860px) {
+  .v-brain .bar { position: static; flex-wrap: wrap; padding: var(--s-3) 0 0; } .v-brain .bar .field { min-height: var(--hit); font-size: var(--t-body); } .v-brain .bar .find { width: 100%; order: 2; } .v-brain .bar :is(.pick-area, .pick-kind) { order: 3; } .v-brain .bar:not([data-open]) .find:placeholder-shown { display: none; } .v-brain .bar select { flex: 1; max-width: none; min-width: 0; }
+  .v-brain .zooms { display: none; } .v-brain .modes { flex: 1; } .v-brain .modes .chip { flex: 1; } .v-brain .bar .chip { min-height: var(--hit); }
+  /* What is left between the controls and the talk bar, so the wall and the whole brain are one picture. */
+  .v-brain { min-height: 480px; padding: 0 var(--gut); height: calc(100dvh - var(--top-h) - var(--jarvis-h, 58px) - var(--tabs-h) - env(safe-area-inset-top) - env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  .v-brain .stage { position: relative; inset: auto; flex: 1; min-height: 0; margin: 0 calc(var(--gut) * -1); touch-action: none; }
+  .v-brain .corners { position: static; padding: 0; } .v-brain .b-line { position: static; max-width: none; padding-top: var(--s-2); } .v-brain .b-line .link { min-height: 44px; } .v-brain[data-mode="map"] .corners { display: none; }
+  .v-brain .rowbtn { min-height: var(--hit); align-items: center; } .v-brain .all .rows > li, .v-brain .read .rows > li { padding: 4px 0; }
+  .v-brain[data-view] .panel { inset: 0; width: auto; z-index: 20; padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* Folded away until asked for: the filters. */
+.v-brain .bar:not([data-open]) :is(.pick-area, .pick-kind, .zooms) { display: none; }
+@media (max-width: 860px) { .v-brain .found { top: 64px; left: 0; right: 0; width: auto; padding: 0 var(--gut); max-height: calc(100% - 64px - 44px); padding-bottom: 28px; background: linear-gradient(var(--wall) calc(100% - 28px), transparent); } .v-brain .ev a { padding: 10px 0; } .v-brain .bar[data-open] ~ .found { top: 176px; max-height: calc(100% - 176px - 44px); }
+  /* An area you touched: its projects over the brain, never on it. */
+  .v-brain[data-area] .bar ~ .found { max-height: 46%; } }
+/* What slips: the step has the room, its day and project stand under it. */
+.v-brain :is(.panel, .found, .b-side) .slip { display: grid; justify-items: start; gap: 2px; }
+/* What it knows: beside Find on a wide screen, and one of two buttons right over the talk bar on a phone. */
+.v-brain .b-knows .num { color: var(--ink-2); font-weight: 400; } .v-brain .corners .ghost { min-height: var(--hit); padding: 0 var(--s-4); }
+@media (min-width: 861px) { .v-brain .corners :is(.b-knows, .b-thinks) { display: none; } } @media (max-width: 860px) { .v-brain .bar :is(.b-knows, .b-thinks) { display: none; } .v-brain .corners { gap: var(--s-2); padding-bottom: var(--s-2); } .v-brain .corners .ghost { flex: 1 1 auto; padding: 0 var(--s-2); font-size: var(--t-small); white-space: nowrap; } }
+/* On a small phone the colour says the area, and the words say that it needs you. */ @media (max-width: 374px) { .v-brain .clip:not(.two) .mt:has(.live:not(:empty)) .whose { display: none; } }

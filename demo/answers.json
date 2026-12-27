@@ -1,0 +1,238 @@
+[
+ {
+  "any": [
+   "who are you",
+   "what is this",
+   "what can you do",
+   "how do you work"
+  ],
+  "say": "I'm Arqab, playing the demo. This is an invented studio called Quibblewick, and I answer from a script, so no AI account is used. On your own computer I read your projects and chats and answer from them.",
+  "more": "Try: what's blocking Tandemoose, how far are we from the goal, or put two agents on the trial mails.",
+  "uses": []
+ },
+ {
+  "any": [
+   "blocking",
+   "stuck",
+   "holding up",
+   "waiting on"
+  ],
+  "say": "Two things. Tandemoose needs your answer about the winter hours; an agent is waiting for it right now. And Gribbleplum stands still until you decide how it is sold.",
+  "more": "Everything else moves by itself.",
+  "uses": [
+   "tandemoose",
+   "gribbleplum"
+  ]
+ },
+ {
+  "any": [
+   "gribbleplum"
+  ],
+  "say": "Gribbleplum is a working prototype that nobody pays for yet. It waits for one decision of yours: by the month, or once per season.",
+  "more": "The notes lean towards a season pass, because gardeners have nothing to cancel in November.",
+  "uses": [
+   "gribbleplum",
+   "season"
+  ]
+ },
+ {
+  "any": [
+   "tandemoose",
+   "bike",
+   "odalie"
+  ],
+  "say": "The Tandemoose site is live and brought in 212 rentals. The size finder is right for 14 of 16 pairs, and the winter hours are still wrong on the front page.",
+  "more": "Odalie picks up the phone before ten. That is also the moment to ask about the harbour shop.",
+  "uses": [
+   "tandemoose",
+   "odalie"
+  ]
+ },
+ {
+  "any": [
+   "ploverbell",
+   "walk",
+   "bird"
+  ],
+  "say": "Ploverbell went well: 48 people booked in the first week and nobody was booked twice. The reminder for the evening before a walk is written, and waits for you to read it.",
+  "more": "",
+  "uses": [
+   "ploverbell"
+  ]
+ },
+ {
+  "any": [
+   "trial",
+   "trials"
+  ],
+  "say": "Eleven of the last thirty trials ended without a word from us. Every bakery that printed a label in the first three days stayed. So write on day ten, with one button that prints their first label.",
+  "more": "",
+  "uses": [
+   "trial",
+   "label"
+  ]
+ },
+ {
+  "any": [
+   "guild",
+   "forty",
+   "40"
+  ],
+  "say": "The Flourwhisk Guild wants 40 bakeries on one invoice. At your normal price that is 1,200 euros a month, the largest open deal. Send it with no discount, and offer to set up the shops instead.",
+  "more": "",
+  "uses": [
+   "guild",
+   "crumbledesk"
+  ],
+  "needs": "- Send the Flourwhisk Guild their group price"
+ },
+ {
+  "any": [
+   "guild",
+   "forty",
+   "40"
+  ],
+  "say": "The Flourwhisk Guild has its price: 1,200 euros a month for 40 bakeries on one invoice. Now it is their turn.",
+  "more": "",
+  "uses": [
+   "guild",
+   "crumbledesk"
+  ],
+  "needs": "- Flourwhisk Guild, 40 bakeries at once ["
+ },
+ {
+  "any": [
+   "guild",
+   "forty",
+   "40"
+  ],
+  "say": "The Flourwhisk Guild is settled. Nothing about it is open any more.",
+  "more": "",
+  "uses": [
+   "guild",
+   "crumbledesk"
+  ]
+ },
+ {
+  "any": [
+   "price",
+   "charge",
+   "cost"
+  ],
+  "say": "New bakeries pay 30 euros a month, and the first twenty keep their old price. Site builds start at 6,000, and your prices are public.",
+  "more": "",
+  "uses": [
+   "price",
+   "pricing",
+   "crumbledesk"
+  ]
+ },
+ {
+  "any": [
+   "goal",
+   "money",
+   "mrr",
+   "far are we",
+   "revenue",
+   "earn"
+  ],
+  "say": "You are at {now} a month, and the goal is {goal}. The quickest step is the Flourwhisk Guild: that one yes adds 1,200.",
+  "more": "Next in your plan: {next}",
+  "uses": [
+   "goal",
+   "guild"
+  ],
+  "needs": "- Flourwhisk Guild, 40 bakeries at once ["
+ },
+ {
+  "any": [
+   "goal",
+   "money",
+   "mrr",
+   "far are we",
+   "revenue",
+   "earn"
+  ],
+  "say": "You are at {now} a month, and the goal is {goal}.",
+  "more": "Next in your plan: {next}",
+  "uses": [
+   "goal"
+  ]
+ },
+ {
+  "any": [
+   "today",
+   "next",
+   "should i do",
+   "focus",
+   "first"
+  ],
+  "say": "{next} That is first in your plan.",
+  "more": "",
+  "uses": []
+ },
+ {
+  "any": [
+   "crumbledesk",
+   "bakery",
+   "bakeries"
+  ],
+  "say": "62 bakeries pay for Crumbledesk and 11 are on trial. The order cut-off is live, and agents are now building the copy of last week's standing orders.",
+  "more": "The oven list is the slowest page: 1.4 seconds with 300 orders.",
+  "uses": [
+   "crumbledesk",
+   "oven"
+  ]
+ },
+ {
+  "any": [
+   "week",
+   "happened",
+   "changed",
+   "review"
+  ],
+  "say": "Last week Crumbledesk got its order cut-off and Ploverbell went live with bookings. The Tandemoose size finder is half done.",
+  "more": "",
+  "uses": [
+   "review",
+   "crumbledesk",
+   "ploverbell"
+  ]
+ },
+ {
+  "any": [
+   "thank",
+   "thanks",
+   "good job",
+   "nice"
+  ],
+  "say": "Any time. The bread is on time, that's what counts.",
+  "more": "",
+  "uses": []
+ },
+ {
+  "any": [
+   "hello",
+   "hi ",
+   "hey",
+   "good morning",
+   "good evening"
+  ],
+  "say": "Good to see you. Two agents need you, and the Flourwhisk Guild is waiting for a price.",
+  "more": "",
+  "uses": [],
+  "needs": "- Send the Flourwhisk Guild their group price"
+ },
+ {
+  "any": [
+   "hello",
+   "hi ",
+   "hey",
+   "good morning",
+   "good evening"
+  ],
+  "say": "Good to see you. First in your plan: {next}",
+  "more": "",
+  "uses": []
+ }
+]

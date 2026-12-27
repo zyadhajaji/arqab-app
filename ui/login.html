@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" class="tempo-precise">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0c0e">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Sign in to Arqab</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <script src="/lib/theme.js"></script>
+  <link rel="stylesheet" href="/motion-tokens.css">
+  <link rel="preload" href="/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/cells.css">
+  <style>
+    body { padding: 0; background: #0b0c0e; color: var(--ink); --wall: #0b0c0e; }
+    main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(340px, 1fr); max-width: none; min-height: 100dvh; padding: 0; }
+    .scene { display: grid; align-content: center; height: 100dvh; padding: 24px; overflow: hidden; }
+    .door { align-self: center; width: 100%; max-width: 500px; padding: var(--s-6) clamp(20px, 5vw, 72px); }
+    
+    .door > .lede { margin: var(--s-2) 0 var(--s-5); }
+    .btn, .ghost, .field { width: 100%; min-height: 44px; }
+    .msg { min-height: 1.5em; margin: var(--s-3) 0; color: var(--ink-2); } .msg.bad { color: var(--red); }
+    details[open] { padding-bottom: var(--s-5); }
+    details .lede { margin-bottom: var(--s-4); }
+    .form { display: grid; gap: var(--s-3); }
+    @media (max-width: 860px) {
+      main { grid-template-columns: minmax(0, 1fr); grid-template-rows: 34dvh auto; }
+      .scene { height: 34dvh; padding: 12px; }
+      .door { align-self: start; max-width: 560px; padding: var(--s-5) var(--gut) calc(var(--s-6) + env(safe-area-inset-bottom)); }
+    }
+  </style>
+</head>
+<body data-theme="night">
+  <main>
+    <div class="scene" aria-hidden="true"></div>
+    <div class="door">
+      <h1>Arqab</h1>
+      <p class="lede">Sign in with the passkey on this device.</p>
+      <button class="btn" id="signin" type="button">Sign in with a passkey</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+
+      <details class="fold" id="setup">
+        <summary>First time on this device? Set it up</summary>
+        <p class="lede">You need the Arqab token once. On the computer Arqab runs on, <span class="mono">arqab info --show-key</span> shows it. From another device this works only while Arqab runs with <span class="mono">--open-to-network</span>.</p>
+        <form class="form" id="register">
+          <label class="lab">Token <input class="field" name="token" type="password" required autocomplete="off" spellcheck="false"></label>
+          <label class="lab">Name for this device <input class="field" name="name" type="text" placeholder="For example, iPhone" maxlength="40" autocomplete="off"></label>
+          <button class="btn" type="submit">Create a passkey</button>
+        </form>
+      </details>
+
+      <details class="fold" id="recover" hidden>
+        <summary>Sign in with the token from your computer</summary>
+        <p class="lede">Only works here, on the computer Arqab runs on.</p>
+        <form class="form" action="/login" method="get">
+          <label class="lab">Token <input class="field" name="token" type="password" required autocomplete="off" spellcheck="false"></label>
+          <button class="ghost" type="submit">Sign in</button>
+        </form>
+      </details>
+    </div>
+  </main>
+  <script src="/login.js"></script>
+  <script type="module" src="/lib/door.js"></script>
+</body>
+</html>

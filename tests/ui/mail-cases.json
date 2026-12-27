@@ -1,0 +1,37 @@
+[
+ {
+  "what": "to, subject and words",
+  "text": "- [ ] **Send the price.** (40 min)\n\n  To: hello@guild.example\n  Subject: The price\n\n  > Hi,\n  > here it is.\n",
+  "ready": true
+ },
+ {
+  "what": "an answer in a code block",
+  "text": "- [ ] Answer the tea rooms (15 min)\n  **To:** a@b.example\n  ```\n  Yes.\n  ```\n",
+  "ready": true
+ },
+ {
+  "what": "no address",
+  "text": "- [ ] Send the day-10 mail\n\n  Subject: Ten days\n\n  > Good morning\n",
+  "ready": false
+ },
+ {
+  "what": "a gap to fill in",
+  "text": "- [ ] Send the price\n\n  To: a@b.example\n\n  > Hi [FIRST NAME],\n",
+  "ready": false
+ },
+ {
+  "what": "a call with a mail for afterwards",
+  "text": "- [ ] Call Odalie (25 min)\n\n  > Hi\n\n  To: o@t.example\n  Subject: What we said\n\n  > Thanks\n",
+  "ready": false
+ },
+ {
+  "what": "still to be written",
+  "text": "- [ ] Write the mail\n\n  To: a@b.example\n\n  > A start\n",
+  "ready": false
+ },
+ {
+  "what": "nothing under it",
+  "text": "- [ ] Send the price (10 min)\n- [ ] Next\n\n  To: a@b.example\n\n  > Hi\n",
+  "ready": false
+ }
+]

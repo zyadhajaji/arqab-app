@@ -1,0 +1,51 @@
+/* Skills: plain rows. A lit cell stands above them only when some are worth switching off. Details open on a press. */
+.v-skills { max-width: var(--page); margin-inline: auto; }
+.v-skills h1 .num, .sk-h .num { font-weight: 400; color: var(--ink-3); }
+
+/* The advice: one sentence and the button that does it. Lit only when there is something to do. */
+.sk-top { margin: var(--s-4) 0 0; } .sk-cell { padding: var(--pad); color: var(--on-flesh); } .sk-top[hidden] { display: none; }
+.sk-head { display: grid; justify-items: start; gap: var(--s-4); } .sk-head h2 { font-size: var(--t-2); } .sk-say { max-width: 46ch; line-height: 1.45; } .sk-cell .sk-say { font-size: var(--t-2); line-height: 1.35; font-weight: 500; }
+/* What may be missing, and the chats that say so. */
+.sk-gap:not(:empty):not([hidden]) { display: grid; justify-items: start; gap: var(--s-2); margin-top: var(--s-6); } .sk-gap h2 { font-size: var(--t-body); } .sk-gap p { max-width: 60ch; color: var(--ink-2); } .sk-gap li { padding: 6px 0; } .sk-gap .meta { margin-left: var(--s-2); } .sk-gap .link { min-height: var(--hit); }
+
+.v-skills h1 { margin-bottom: var(--s-4); } .sk-note:not(:empty) { margin-top: var(--s-4); display: flex; flex-wrap: wrap; align-items: start; gap: var(--s-3); padding: var(--s-3) 0; border-block: 1px solid var(--line-2); overflow-wrap: anywhere; } .sk-note > div { flex: 1 1 300px; min-width: 0; } .sk-note li { padding: 3px 0; } .sk-note b { font-weight: 600; }
+.sk-find { display: flex; align-items: center; gap: var(--s-3); } .sk-find input.field { flex: 1; min-width: 0; }
+.sk-about:not([hidden]) { display: grid; gap: var(--s-4); padding-top: var(--s-4); } .sk-about [data-about] { display: grid; gap: var(--s-2); max-width: 75ch; font-size: var(--t-small); color: var(--ink-2); } .sk-sort { display: flex; align-items: center; gap: var(--s-2); color: var(--ink-2); } .sk-sort .field { width: auto; }
+
+/* The rows */
+.sk-list section { margin-top: var(--s-5); } .sk-list section + section { margin-top: var(--s-6); }
+.sk-h { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: var(--hit); } .sk-h h2 { font-size: var(--t-body); } .sk-h .link { flex: none; color: var(--ink-2); }
+.sk-rest { margin-top: var(--s-3); } .sk-nil { padding: var(--s-3) 0; color: var(--ink-2); }
+.sk { position: relative; border-top: 1px solid var(--line); content-visibility: auto; contain-intrinsic-size: auto 48px; } .sk-list section > ul > .sk:last-child { border-bottom: 1px solid var(--line); }
+.sk > details > summary { display: grid; grid-template-columns: 190px 92px minmax(0, 1fr) 200px; gap: var(--s-4); align-items: baseline; padding: 12px 64px 12px 0; list-style: none; cursor: pointer; border-radius: var(--r-1); } @media (hover: hover) { .sk > details > summary:hover { background: var(--wall-deep); } } .sk > details > summary:focus-visible { outline-offset: -2px; }
+.sk-name { grid-area: 1 / 1; } .sk > details > summary > .sk-stars { grid-area: 1 / 2; } .sk-text { grid-area: 1 / 3; } .sk-last { grid-area: 1 / 4; }
+.sk-stars { display: inline-flex; align-items: center; gap: 6px; } .sk-stars svg { width: 88px; height: 17px; flex: none; translate: 0 3px; } .sk-stars .o, .sk-mine .o { fill: none; stroke: var(--line-2); stroke-width: 1.1; } .sk-stars .f, .sk-mine .f { fill: var(--t-ochre); }
+.sk-stars small { font-size: var(--t-tiny); color: var(--ink-3); }
+.sk-name { font-weight: 600; overflow-wrap: anywhere; } .sk-name em { font-style: normal; font-weight: 400; color: var(--ink-3); }
+.sk-text { display: grid; gap: 2px; min-width: 0; color: var(--ink-2); } .sk-text b { font-weight: 400; } .sk-flag { font-size: var(--t-small); color: var(--ink); font-weight: 500; }
+.sk-last { font-size: var(--t-small); text-align: right; color: var(--ink-3); }
+.is-off :is(.sk-name, .sk-what) { color: var(--ink-3); } .is-off .sk-stars .f { fill: var(--ink-3); }
+/* The switch: a big target around a small light. */
+.sk-sw { position: absolute; top: 2px; right: 0; width: 56px; height: 44px; padding: 0 8px; border: 0; background: none; } .sk-sw i { display: block; position: relative; width: 40px; height: 24px; border: 1.5px solid var(--ink-3); border-radius: 99px; transition: background-color var(--dur-2), border-color var(--dur-2); } .sk-sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 15px; height: 15px; border-radius: 50%; background: var(--ink-3); transition: translate var(--dur-2) var(--ease-out), background-color var(--dur-2); }
+.sk-sw[aria-checked="true"] i { background: var(--ink-2); border-color: var(--ink-2); } .sk-sw[aria-checked="true"] i::after { translate: 16px 0; background: var(--wall); } .sk-sw:active { opacity: .6; } .sk-sw:focus-visible { outline-offset: -2px; border-radius: var(--r-2); }
+
+.sk-in { display: grid; gap: var(--s-3); padding: 0 0 var(--s-4) var(--s-5); color: var(--ink-2); } .sk-in li { color: var(--ink); } .sk-gnote { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
+.sk-more { display: grid; gap: var(--s-4); max-width: 76ch; padding: var(--s-1) 0 var(--s-5); overflow-wrap: anywhere; color: var(--ink-2); } .sk-more b { color: var(--ink); font-weight: 600; }
+.sk-all > div { display: grid; gap: var(--s-3); padding-top: var(--s-2); }
+.sk-desc { max-height: 11em; overflow: auto; } .sk-link { padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: var(--under); }
+.sk-scores { max-width: 320px; } .sk-scores > div { display: flex; justify-content: space-between; gap: var(--s-3); padding: 3px 0; font-size: var(--t-small); }
+.sk-mine { display: flex; flex-wrap: wrap; align-items: center; margin: 0 0 0 -10px; padding: 0; border: 0; } .sk-mine legend { padding: 0 0 0 10px; font-size: var(--t-small); } .sk-mine button { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; } .sk-mine svg { display: block; width: 26px; height: 26px; margin: auto; overflow: visible; } .sk-mine .o { stroke: var(--ink-3); } .sk-mine button:hover .o { stroke: var(--ink); } .sk-mine .wide { padding: 0 var(--s-3); font-size: var(--t-small); text-decoration: underline; text-underline-offset: var(--under); }
+
+.sheet.sk-sheet { width: min(600px, 100vw); } .sk-sheet section { display: grid; gap: var(--s-2); margin-top: var(--s-3); } .sk-picks li { border-top: 1px solid var(--line); padding: var(--s-3) 0; } .sk-picks b { font-weight: 600; } .sk-picks label { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: var(--s-3); cursor: pointer; } .sk-picks input { width: 20px; height: 20px; margin: 1px 0 0; } .sk-picks .sk-stars { float: right; margin-left: var(--s-3); } .sk-sheet .sk-stars .o { stroke: var(--ink-3); } .sk-sheet section > .ghost { justify-self: start; } .sk-r { display: block; font-size: var(--t-small); color: var(--ink-2); margin-top: 2px; } .sk-clash { color: var(--ink); font-weight: 600; }
+.sheet hr { width: 100%; border: 0; border-top: 1px solid var(--line); }
+
+/* On a wide screen the advice stands beside the list and stays while you scroll; every row has two full lines. */
+@media (min-width: 861px) { .sk-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); grid-template-rows: auto 1fr; gap: 0 var(--s-6); align-items: start; } .sk-side { grid-area: 1 / 1; } .sk-gap { grid-area: 2 / 1; } .sk-list { grid-area: 1 / 2 / 3; min-width: 0; } .sk-list section:first-child { margin-top: var(--s-3); } .v-skills .sk > details > summary { grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px var(--s-3); } .v-skills .sk-name { grid-area: 1 / 1; } .v-skills .sk > details > summary > .sk-stars { grid-area: 1 / 2; } .v-skills .sk > details > summary > .sk-last { grid-area: 1 / 3; } .v-skills .sk-text { grid-area: 2 / 1 / auto / -1; } }
+@media (max-width: 860px) {
+  .sk-link { min-height: var(--hit); }
+  .sk-head > .btn { width: 100%; } .sk-gap li a { display: inline-flex; align-items: center; min-height: 44px; }
+  .sk > details > summary { grid-template-columns: auto minmax(0, 1fr); gap: 3px var(--s-3); padding: var(--s-3) 0; } .has-sw > details > summary > .sk-name { padding-right: 60px; }
+  .sk-name { grid-area: 1 / 1 / auto / -1; } .sk > details > summary > .sk-stars { grid-area: 2 / 1; } .sk > details > summary > .sk-stars.none { display: none; } .sk-last { grid-area: 2 / 2; text-align: left; } .sk-stars.none + .sk-last { grid-column: 1 / -1; } .sk-last:empty { display: none; } .sk-text { grid-area: 3 / 1 / auto / -1; }
+  .sk-in { padding-left: var(--s-4); } .sk-more { padding: 0 0 var(--s-5); } .sk-gnote .ghost, .sk-rest { width: 100%; } .sk-sheet .sheet-foot .btn { width: 100%; } .sk-sort { flex: 1 1 100%; justify-content: space-between; } .sk-sort .field { width: 220px; }
+}
+/* Three lines of what it is for; opening it shows the rest. */ .sk details:not([open]) > summary .sk-what { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } .sk-what { overflow-wrap: anywhere; }

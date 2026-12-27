@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" class="tempo-precise">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0d0c0e">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Arqab</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="preload" href="/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/lib/theme.js"></script>
+  <link rel="stylesheet" href="/motion-tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/cells.css">
+  <link rel="stylesheet" href="/css/jarvis.css">
+  <link rel="stylesheet" href="/css/brain.css">
+  <link rel="stylesheet" href="/css/today.css">
+  <link rel="modulepreload" href="/app.js">
+  <link rel="modulepreload" href="/lib/api.js">
+  <link rel="modulepreload" href="/lib/util.js">
+  <link rel="modulepreload" href="/lib/pulse.js">
+  <link rel="modulepreload" href="/lib/motion.js">
+  <link rel="modulepreload" href="/lib/needs.js">
+  <link rel="modulepreload" href="/lib/agents/link.js">
+  <link rel="modulepreload" href="/lib/agents/model.js">
+  <link rel="modulepreload" href="/lib/agents/ask.js">
+  <link rel="modulepreload" href="/lib/agents/dom.js">
+  <link rel="modulepreload" href="/lib/threads.js">
+  <link rel="modulepreload" href="/lib/ui.js">
+  <link rel="modulepreload" href="/lib/brain/room.js">
+  <link rel="modulepreload" href="/lib/brain/sense.js">
+  <link rel="modulepreload" href="/lib/jarvis/client.js">
+  <link rel="modulepreload" href="/lib/jarvis/find.js">
+  <link rel="modulepreload" href="/lib/jarvis/ears.js">
+  <link rel="modulepreload" href="/lib/jarvis/voice.js">
+  <link rel="modulepreload" href="/lib/jarvis/words.js">
+  <link rel="modulepreload" href="/views/today.js">
+  <link rel="modulepreload" href="/lib/plan.js">
+  <link rel="modulepreload" href="/lib/next.js">
+  <link rel="modulepreload" href="/lib/brain/greeting.js">
+  <link rel="modulepreload" href="/lib/brain/host.js">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+  <header class="top">
+    <a class="plate" href="#/">Arqab</a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#/" data-tab="today">Home</a>
+      <a href="#/agents" data-tab="agents">Agents<span class="tab-n" id="tab-agents" hidden></span></a>
+      <a href="#/money" data-tab="money">Money</a>
+      <a href="#/brain" data-tab="brain">Brain</a>
+      <a href="#/library" data-tab="library">Library</a>
+    </nav>
+    <a class="livepill" id="livepill" href="#/agents" aria-live="off"></a>
+    <button class="iconbtn" id="motion-btn" type="button"></button>
+    <button class="iconbtn" id="theme-btn" type="button" aria-label="Switch between day and night"></button>
+    <div id="progress" class="progress" aria-hidden="true"></div>
+  </header>
+  <div id="mind-room"><div id="mind-host" data-at="home" hidden><div class="mind-wait"></div></div></div>
+  <main id="view" tabindex="-1"></main>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

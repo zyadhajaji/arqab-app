@@ -1,0 +1,286 @@
+{
+ "projects": [
+  {
+   "name": "Lantern",
+   "slug": "p0",
+   "category": "internal",
+   "chats": 1,
+   "status": "now"
+  },
+  {
+   "name": "Saffron Kitchen Archive",
+   "slug": "p1",
+   "category": "learning",
+   "chats": 20,
+   "status": "now"
+  },
+  {
+   "name": "Ribbon",
+   "slug": "p2",
+   "category": "products/bakery",
+   "chats": 1,
+   "status": "now"
+  },
+  {
+   "name": "Harbor",
+   "slug": "p3",
+   "category": "studio",
+   "chats": 17,
+   "status": "now"
+  },
+  {
+   "name": "Orchard Garden Radio",
+   "slug": "p4",
+   "category": "personal",
+   "chats": 3,
+   "status": "done"
+  },
+  {
+   "name": "Quartz Radio Ledger Tracker Library",
+   "slug": "p5",
+   "category": "clients",
+   "chats": 1,
+   "status": "parked"
+  },
+  {
+   "name": "Meadow",
+   "slug": "p6",
+   "category": "lab",
+   "chats": 1,
+   "status": "parked"
+  },
+  {
+   "name": "Thimble Tracker Library Atlas",
+   "slug": "p7",
+   "category": "personal",
+   "chats": 3,
+   "status": "parked"
+  },
+  {
+   "name": "Timber Library Atlas Planner",
+   "slug": "p8",
+   "category": "studio",
+   "chats": 6,
+   "status": "now"
+  },
+  {
+   "name": "Copper Atlas Planner Market Studio",
+   "slug": "p9",
+   "category": "products/apps",
+   "chats": 14,
+   "status": "now"
+  },
+  {
+   "name": "Cobalt Planner",
+   "slug": "p10",
+   "category": "products/apps",
+   "chats": 20,
+   "status": "next"
+  },
+  {
+   "name": "Velvet Market Studio Workshop",
+   "slug": "p11",
+   "category": "clients",
+   "chats": 6,
+   "status": "now"
+  },
+  {
+   "name": "Juniper Studio",
+   "slug": "p12",
+   "category": null,
+   "chats": 9,
+   "status": null
+  },
+  {
+   "name": "Marble Workshop Notes Kitchen",
+   "slug": "p13",
+   "category": "clients",
+   "chats": 3,
+   "status": "next"
+  },
+  {
+   "name": "Beacon Notes Kitchen",
+   "slug": "p14",
+   "category": "internal",
+   "chats": 2,
+   "status": "parked"
+  },
+  {
+   "name": "Pebble Kitchen Archive",
+   "slug": "p15",
+   "category": "studio",
+   "chats": 21,
+   "status": "now"
+  },
+  {
+   "name": "Clover Archive Booking Garden",
+   "slug": "p16",
+   "category": "products/bakery",
+   "chats": 1,
+   "status": "parked"
+  },
+  {
+   "name": "Hazel",
+   "slug": "p17",
+   "category": "learning",
+   "chats": 4,
+   "status": "parked"
+  },
+  {
+   "name": "Willow Garden",
+   "slug": "p18",
+   "category": "clients",
+   "chats": 22,
+   "status": "now"
+  },
+  {
+   "name": "Falcon Radio Ledger",
+   "slug": "p19",
+   "category": "products/apps",
+   "chats": 2,
+   "status": "parked"
+  },
+  {
+   "name": "Lantern Lantern",
+   "slug": "p20",
+   "category": "lab",
+   "chats": 1,
+   "status": "parked"
+  },
+  {
+   "name": "Saffron",
+   "slug": "p21",
+   "category": "lab",
+   "chats": 3,
+   "status": "parked"
+  },
+  {
+   "name": "Ribbon Library",
+   "slug": "p22",
+   "category": "clients",
+   "chats": 1,
+   "status": "parked"
+  },
+  {
+   "name": "Thimble Harbor",
+   "slug": "p23",
+   "category": "products/apps",
+   "chats": 3,
+   "status": "parked"
+  },
+  {
+   "name": "Orchard Planner",
+   "slug": "p24",
+   "category": "personal",
+   "chats": 3,
+   "status": "parked"
+  },
+  {
+   "name": "Quartz Market Studio Workshop",
+   "slug": "p25",
+   "category": "studio",
+   "chats": 13,
+   "status": "parked"
+  },
+  {
+   "name": "Meadow Studio Workshop Notes",
+   "slug": "p26",
+   "category": "products/bakery",
+   "chats": 20,
+   "status": "parked"
+  },
+  {
+   "name": "Thimble Workshop Notes",
+   "slug": "p27",
+   "category": "internal",
+   "chats": 2,
+   "status": "parked"
+  },
+  {
+   "name": "Timber Notes",
+   "slug": "p28",
+   "category": "products/apps",
+   "chats": 3,
+   "status": "parked"
+  },
+  {
+   "name": "Copper Kitchen Archive",
+   "slug": "p29",
+   "category": "products/bakery",
+   "chats": 2,
+   "status": "parked"
+  },
+  {
+   "name": "Cobalt Archive",
+   "slug": "p30",
+   "category": "products/bakery",
+   "chats": 2,
+   "status": "parked"
+  },
+  {
+   "name": "Velvet Booking",
+   "slug": "p31",
+   "category": "lab",
+   "chats": 2,
+   "status": "parked"
+  },
+  {
+   "name": "Juniper",
+   "slug": "p32",
+   "category": "lab",
+   "chats": 1,
+   "status": "done"
+  },
+  {
+   "name": "Marble Radio Ledger",
+   "slug": "p33",
+   "category": "products/bakery",
+   "chats": 2,
+   "status": "parked"
+  },
+  {
+   "name": "Beacon",
+   "slug": "p34",
+   "category": "lab",
+   "chats": 1,
+   "status": "parked"
+  },
+  {
+   "name": "Pebble Tracker Library Atlas Planner",
+   "slug": "p35",
+   "category": "products/bakery",
+   "chats": 5,
+   "status": "parked"
+  }
+ ],
+ "categories": [
+  {
+   "id": "products",
+   "name": "Products"
+  },
+  {
+   "id": "clients",
+   "name": "Client work"
+  },
+  {
+   "id": "studio",
+   "name": "Studio"
+  },
+  {
+   "id": "internal",
+   "name": "Internal tools"
+  },
+  {
+   "id": "lab",
+   "name": "Lab"
+  },
+  {
+   "id": "learning",
+   "name": "Learning"
+  },
+  {
+   "id": "personal",
+   "name": "Personal / misc"
+  }
+ ]
+}

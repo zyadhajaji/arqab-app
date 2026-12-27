@@ -1,0 +1,55 @@
+/* Your plan: one page to read, calm and narrow. What is next stands open; its next line is lit. */
+.v-plan { max-width: var(--read); margin-inline: auto; line-height: 1.6; }
+.v-plan > h1 { margin-top: var(--s-5); } .v-plan .text { margin-top: var(--s-3); } .v-plan > .hint { margin-top: var(--s-6); }
+.v-plan .names { display: grid; gap: 0; } .v-plan .names span { display: flex; align-items: center; gap: var(--s-4); } .v-plan .names .grp { flex: none; width: 116px; font-size: var(--t-small); font-weight: 400; }
+/* One lit cell on this page: the job that is next (.live). */
+.v-plan .cell:not(.live) > .flesh, .v-plan .cell:not(.live)::before { display: none; }
+.v-plan .folds { margin-top: var(--s-4); } .v-plan .past { font-size: var(--t-small); color: var(--ink-2); margin-top: var(--s-3); }
+.v-plan .fold > summary h2 { flex: 0 1 auto; min-width: 0; } .v-plan .fold > summary .meta { flex: none; margin-left: auto; padding-left: var(--s-3); } .v-plan .fold > summary .meta + *, .v-plan .fold > summary:has(.meta)::after { margin-left: var(--s-2); }
+.v-plan .fold > summary { padding-block: var(--s-2); } .v-plan .is-next > summary h2 { font-size: var(--t-body); font-weight: 500; color: var(--ink-2); } .v-plan .is-done > summary h2 { color: var(--ink-3); } .v-plan .is-later > summary h2 { color: var(--ink-2); } .v-plan .fold[open]:not(.is-next) > summary h2 { color: var(--ink); }
+.v-plan .fold { scroll-margin-top: calc(var(--top-h) + var(--s-2)); } .v-plan .fold-in { display: block; padding: 0 0 var(--s-5); }
+
+.v-plan .md { overflow-wrap: break-word; } .v-plan .md > * + * { margin-top: .8em; }
+.v-plan .md h2 { font-size: var(--t-2); } .v-plan .md :is(h3, h4) { font-size: var(--t-body); } .v-plan .md > h2 + * { margin-top: .5em; } .v-plan .md > * + h2 { margin-top: 1.8em; } .v-plan .md > * + :is(h3, h4) { margin-top: 1.3em; }
+.v-plan .md ul { list-style: disc; padding-left: 1.2em; } .v-plan .md ol { list-style: decimal; padding-left: 1.4em; } .v-plan .md li + li { margin-top: .3em; }
+.v-plan .md .path { font-size: var(--t-small); color: var(--ink-3); overflow-wrap: anywhere; }
+.v-plan .md .tick { list-style: none; margin-left: -1.2em; } .v-plan .tick label { display: flex; align-items: flex-start; gap: var(--s-3); padding: var(--s-2) 0; cursor: pointer; }
+.v-plan .tick input { margin-top: .18em; } .v-plan .tick :checked + span { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }
+/* The help folds under its job, in line with the words. */
+.v-plan .aid { margin-top: -6px; padding-left: 34px; } .v-plan .aid summary { display: inline-flex; align-items: center; min-height: var(--hit); list-style: none; cursor: pointer; font-size: var(--t-small); color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: var(--under); } .v-plan .aid summary::-webkit-details-marker { display: none; } .v-plan .aid summary:hover { color: var(--ink); text-decoration-color: currentColor; } .v-plan .aid[open] .help { padding: var(--s-1) 0 var(--s-5); } .v-plan .aid .paste { background: var(--sheet); }
+/* Skipped on Money: neither done nor open. */ .v-plan .tick[data-skipped] label { color: var(--ink-3); } .v-plan .tick[data-skipped] input { opacity: .45; } .v-plan .tick[data-skipped] .meta { flex: none; margin-left: auto; } .v-plan .tick[data-skipped] .aid { display: none; }
+.v-plan .tick:has(:checked) .aid { display: none; }
+.v-plan .md :is(label.live, .tick.live label) { font-size: var(--t-2); line-height: 1.4; font-weight: 500; } .v-plan .md :is(label.live, .tick.live label) input { margin-top: .3em; }
+/* The job that is next is the lit cell of the page, in its project's colour, as on Projects: its words on the flesh, its fold in it. */
+.v-plan .md :is(label.live, .tick.live).cell { margin: 0 calc(-1 * var(--s-3)); padding: var(--s-5) var(--s-5); color: var(--on-flesh); --ink: var(--on-flesh); --ink-2: var(--on-flesh-2); --ink-3: var(--on-flesh-2); } .v-plan .md .live.cell :is(.when, .when a, .why) { color: var(--on-flesh-2); } .v-plan .md .live.cell .gy-who > :last-child { color: var(--on-flesh); }
+@media (max-width: 860px) { .v-plan .md :is(label.live, .tick.live label) { font-size: 1.125rem; } }
+/* The help of the job that is next is the one button of the page. */
+.v-plan .tick:has(label.live) .aid:not([open]) summary { min-height: var(--hit); padding: 0 18px; border-radius: var(--r-2); background: var(--key); color: var(--on-key); font-size: var(--t-body); font-weight: 600; text-decoration: none; box-shadow: 0 var(--press) 0 var(--key-2); } .v-plan .tick:has(label.live) .aid { margin-top: var(--s-2); }
+.v-plan .names .grp[hidden] + a { margin-left: 0; }
+/* A page read aloud while you record: large and calm, what to click quieter. */
+.aloud .md p { font-size: var(--t-2); font-weight: 400; line-height: 1.55; } .aloud .md p strong { font-weight: 600; } .aloud .md > p + p { margin-top: 1.1em; } .aloud .md .cue { margin-top: 2.2em; font-size: var(--t-body); color: var(--ink-3); } .aloud .md .cue + p { margin-top: .5em; }
+/* A message to paste: its own paper, with the button where the thumb is. */
+.v-plan .paste { display: flow-root; padding: var(--s-4); border-radius: var(--r-3); background: var(--sheet); } .v-plan .paste > .ghost { float: right; position: sticky; top: calc(var(--top-h) + var(--s-2)); margin: 0 0 var(--s-2) var(--s-3); background: var(--sheet); } /* it follows a long message down */ .v-plan .paste .acts { margin-bottom: var(--s-3); } .v-plan .paste .acts .ghost { float: none; margin: 0; }
+.v-plan .paste blockquote { padding: 0; color: var(--ink); } .v-plan .md blockquote { margin: 0; padding-left: 1.4em; color: var(--ink-2); } .v-plan .md .paste blockquote { padding: 0; color: var(--ink); } .v-plan blockquote p + p { margin-top: .8em; }
+.v-plan .fill { display: flex; align-items: baseline; gap: var(--s-2); } .v-plan .md .fill + .fill { margin-top: 0; }
+.v-plan .tapcopy { flex: 1; min-width: 0; display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); min-height: var(--hit); padding: var(--s-1) 0; border: 0; background: none; text-align: left; line-height: 1.5; } .v-plan .tapcopy span { min-width: 0; overflow-wrap: anywhere; } .v-plan .tapcopy small { flex: none; font-size: var(--t-small); color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+.v-plan .md pre { overflow: auto; padding: var(--s-3); border-radius: var(--r-2); background: var(--wall-deep); white-space: pre-wrap; } .v-plan .md hr { border: 0; border-top: 1px solid var(--line); }
+.v-plan .tablewrap { overflow-x: auto; } .v-plan table { width: 100%; border-collapse: collapse; line-height: 1.45; } .v-plan :is(th, td) { padding: var(--s-2) var(--s-4) var(--s-2) 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; } .v-plan th { font-weight: 600; color: var(--ink-2); }
+@media all { .v-plan .fresh .md { animation: plan-in var(--dur-3) var(--ease-out); } @keyframes plan-in { from { opacity: 0; transform: translateY(8px); } } }
+@media (max-width: 860px) {
+  .v-plan .aid { padding-left: 0; }
+  /* On a phone: the two groups, then the pages of the one you are in. */
+  .v-plan .names { display: grid; grid-template-columns: 1fr 1fr; } .v-plan .names span { display: contents; } .v-plan .names .grp { grid-row: 1; width: auto; font-size: var(--t-body); font-weight: 500; } .v-plan .names [data-on] .grp { color: var(--ink); font-weight: 600; } .v-plan .names span:not([data-on]) a:not(.grp) { display: none; }
+  .v-plan .names { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 var(--s-3); } .v-plan .names .grp { grid-column: span 2; } .v-plan .names [data-on] a:not(.grp) { grid-row: auto; } .v-plan .names:has(span:only-child) { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: 0 var(--s-4); }
+  .v-plan .is-next > summary h2 { font-size: var(--t-body); }
+  .v-plan > h1 { margin-top: var(--s-4); }
+  .v-plan .tick label { padding: var(--s-3) 0; } .v-plan .tapcopy { min-height: var(--hit); align-items: center; } .v-plan .fill { align-items: center; }
+  .v-plan :is(table, tbody, tr, td) { display: block; } .v-plan thead { display: none; } .v-plan tr { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); } .v-plan tr:not(:has(td:not(:empty))) { display: none; } .v-plan td { padding: 2px 0; border: 0; } .v-plan td:empty { display: none; }
+  .v-plan td:first-child { font-weight: 600; } .v-plan td:not(:first-child)::before { content: attr(data-head) ": "; color: var(--ink-3); }
+}
+/* A job's facts under its words; the first heading only names the group under the page's own name. */
+.v-plan .when { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); margin-top: 2px; font-size: var(--t-small); font-weight: 400; color: var(--ink-2); } .v-plan .md > h2:first-child { font-size: var(--t-small); font-weight: 500; color: var(--ink-2); } .v-plan .tick[hidden] { display: none; }
+.v-plan .tick .why { font-weight: 400; }
+/* The fields over a mail stand under their names, also inside a job. */ .v-plan .tick .gaps label { display: grid; gap: var(--s-1); padding: 0; cursor: auto; } .v-plan .tick[data-collect] .aid { margin-bottom: var(--s-4); }
+/* A job of one of your projects carries that project's fold (lib/fold.js) at the end of its line, its name under it; the next job's is lit. */
+.v-plan .tick label > span:first-of-type { flex: 1; min-width: 0; } .v-plan .tick label > .gy-who { align-self: center; margin: -6px -6px -6px auto; } .v-plan .tick :checked ~ .gy-who { display: none; }

@@ -1,0 +1,60 @@
+version = 1
+
+[[categories]]
+id = "clients"
+name = "Client work"
+
+[[categories]]
+id = "products"
+name = "Products"
+
+[[categories]]
+id = "internal"
+name = "Studio"
+
+[[categories]]
+id = "rnd"
+name = "Lab"
+
+[projects.crumbledesk]
+name = "Crumbledesk"
+category = "products"
+status = "now"
+pinned = true
+paths = ["{{home}}/code/crumbledesk"]
+
+[projects.tandemoose]
+name = "Tandemoose"
+category = "clients"
+status = "now"
+paths = ["{{home}}/code/tandemoose"]
+
+[projects.ploverbell]
+name = "Ploverbell"
+category = "clients"
+status = "now"
+paths = ["{{home}}/code/ploverbell"]
+
+[projects.gribbleplum]
+name = "Gribbleplum"
+category = "products"
+status = "next"
+paths = ["{{home}}/code/gribbleplum"]
+
+[projects.studio-site]
+name = "Studio site"
+category = "internal"
+status = "next"
+paths = ["{{home}}/code/studio-site"]
+
+[projects.invoice-elf]
+name = "Invoice elf"
+category = "internal"
+status = "done"
+paths = ["{{home}}/code/invoice-elf"]
+
+[projects.whisper-shelf]
+name = "Whisper shelf"
+category = "rnd"
+status = "parked"
+paths = ["{{home}}/code/whisper-shelf"]

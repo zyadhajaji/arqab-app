@@ -1,0 +1,8 @@
+* text=auto
+*.sh text eol=lf
+*.webp binary
+*.glb binary
+*.woff2 binary
+*.mp4 binary
+ui/vendor/* linguist-vendored
+docs/lib/** linguist-vendored
